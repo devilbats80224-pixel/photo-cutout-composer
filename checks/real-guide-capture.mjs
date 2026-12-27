@@ -42,6 +42,11 @@ try{
   const e=loc(id);await e.scrollIntoViewIfNeeded();const b=await e.boundingBox(),min=Number(await e.getAttribute('min')),max=Number(await e.getAttribute('max'));
   assert.ok(b&&max>min);const old=await e.inputValue(),x=12+(b.width-24)*(value-min)/(max-min);
   await e.click({position:{x:Math.round(x),y:Math.round(b.height/2)}});
+  // Native track clicks can land on the already-selected thumb. A real
+  // keyboard step then changes that same native input, never a DOM assignment.
+  if(await e.inputValue()===old){
+   await e.focus();await e.press(value>Number(old)?'ArrowRight':'ArrowLeft');
+  }
   assert.notEqual(await e.inputValue(),old,id+' actual range change');
  };
  await loc('bgInput').setInputFiles(files[0]);await loc('fgInput').setInputFiles(files[1]);
@@ -56,7 +61,7 @@ try{
  // Actual positioning: place the second device next to the original photo.
  await change('subjectWidth',80);await change('subjectHeight',83);await change('posX',79);await change('posY',51);
  await canvas.scrollIntoViewIfNeeded();await group('position',[['合成預覽畫布',canvas]]);
- await change('feather',2);await change('brightness',102);await change('warmth',3);await change('shadowOpacity',12);
+ await change('feather',2);await change('brightness',112);await change('warmth',10);await change('shadowOpacity',12);
  await group('edge-colour',[slider('feather','邊緣羽化'),slider('brightness','亮度'),slider('warmth','色溫'),slider('shadowOpacity','陰影濃度')]);
  await group('auto-blend',[button('btnAutoBlend','自動融入背景')]);
  await group('preview',[button('btnPreviewZoomIn','放大'),button('btnPreviewResetView','回到全圖'),['合成預覽畫布',canvas]]);
