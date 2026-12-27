@@ -68,6 +68,11 @@ export function verifyGuideWorkflow(html){
  }
  assert.equal((split[1].match(/<h3>步驟 /g)||[]).length,0,'optional controls are not mandatory numbered steps');
  assert.ok(split[1].includes('AI 主體點選')&&split[1].includes('AI 塗抹/畫線'),'alternate AI method remains documented');
+ const notes=[...split[1].matchAll(/<h3>([^<]+)<\/h3><div class="workflow-note"><p>([\s\S]*?)<\/p>/g)];
+ const paragraph=title=>notes.find(m=>m[1]===title)?.[2]??'';
+ const optics=paragraph('陰影方向、光包覆與顆粒'),view=paragraph('即時融入微調與還原');
+ for(const [label,meaning] of [['主體模糊','景深'],['對比','明暗差'],['飽和度','色彩濃淡']])assert.ok(optics.includes(label)&&optics.includes(meaning),'explain actual '+label+' in workflow paragraph, not only figure caption');
+ assert.ok(view.includes('縮小')&&view.includes('只改變預覽視角')&&view.includes('定位主體')&&view.includes('控制點'),'explain actual preview controls without implying output resize');
  assert.ok(html.includes('使用現行氣體偵測器型錄的 GX-2012 及 SP-220 原始照片'),'screenshot source disclosed once');
  return true;
 }
