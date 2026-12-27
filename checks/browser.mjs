@@ -74,11 +74,22 @@ try{
  const offlineEgress=[];
  if(mobile)await offline.route('**/*',async route=>{const u=route.request().url();if(u.startsWith('file:')||u.startsWith('blob:')||u.startsWith('data:'))await route.continue();else{offlineEgress.push('blocked');await route.abort();}});
  const standalone=await offline.newPage();await standalone.goto(pathToFileURL(resolve(site,'index.html')).href);
- if(mobile)await offline.setOffline(true);
  await standalone.locator('#fgInput').waitFor({state:'visible'});
  await standalone.locator('#fgInput').setInputFiles(await synthetic(standalone,'fg'));
- await standalone.waitForFunction(()=>document.getElementById('fgMeta').textContent.includes('fg-synthetic.png'));
+ await standalone.waitForFunction(()=>/fg-synthetic\.png|前景圖讀取失敗/.test(document.getElementById('fgMeta').textContent));
+ assert.ok((await standalone.locator('#fgMeta').innerText()).includes('fg-synthetic.png'),'actual local single-file image decode');
  assert.deepEqual(offlineEgress,[],'local single-file made an external request');
+ if(mobile){
+  // WebKit emulation also rejects local blob image loads; network-denied file import above is real,
+  // then offline emulation must permit actual manipulation of the loaded canvas.
+  await offline.setOffline(true);
+  await standalone.locator('[data-mask-mode="sample"]').click();
+  const canvas=standalone.locator('#sourceCanvas');await canvas.scrollIntoViewIfNeeded();
+  const box=await canvas.boundingBox();assert.ok(box&&box.width>0&&box.height>0);
+  await canvas.click({position:{x:Math.round(box.width*.08),y:Math.round(box.height*.82)}});
+  await standalone.locator('#sampleText').getByText(/#ffffff/i).waitFor({timeout:10000});
+ }
+ assert.deepEqual(offlineEgress,[],'standalone image interaction made an external request');
  await offline.close();
  console.log('Actual synthetic photo import, sample cutout, embedded local AI, PNG/JPG export and offline single file PASS');
 }finally{await browser?.close();await new Promise(r=>server.close(r));}
