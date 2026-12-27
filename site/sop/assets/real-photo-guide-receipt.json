@@ -1,0 +1,39 @@
+{
+  "schema": "actual-public-catalogue-photo-guide-v1",
+  "source": {
+    "repo": "devilbats80224-pixel/gas-detector-app",
+    "commit": "59bcf8b5e89b9f9f2a4c720583979c040f1be98a",
+    "path": "site/index.single.html",
+    "sourceSHA": "d92c8f206a153793821f9853291bf2c2983ce2ca6bd2426c7d4ce987368a3ab6",
+    "photos": [
+      {
+        "catalogue": "四合一 GX-2012",
+        "name": "GX-2012.png",
+        "mimeType": "image/png",
+        "sha256": "3d2b0d285e88dc74b0b6559d4a214e17e9e4339515d5ef9f435e757e9a23e39d",
+        "bytes": 79073,
+        "width": 413,
+        "height": 445
+      },
+      {
+        "catalogue": "小黑機 SP-220",
+        "name": "SP-220.webp",
+        "mimeType": "image/webp",
+        "sha256": "387b6c2a8410d5283037b0824e9ae0a3aeac5943afab130dce59b2d4899f8567",
+        "bytes": 10112,
+        "width": 1000,
+        "height": 1000
+      }
+    ]
+  },
+  "desktop": {
+    "run": 52135364609,
+    "head": "c77508735ad508950cefa4a8b67ca282414a6cc7",
+    "frames": 16
+  },
+  "mobile": {
+    "run": 52135177416,
+    "head": "41fbca694dd611a81c9c644cfd7f9cf2c08d1df3",
+    "frames": 19
+  }
+}

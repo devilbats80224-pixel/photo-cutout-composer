@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {verifyContextSource} from './context-source.mjs';
-import { verifyGuideSource } from './guide-source.mjs';
+import { verifyGuideSource, verifyGuideWorkflow } from './guide-source.mjs';
 import { readFileSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import vm from 'node:vm';
@@ -33,17 +33,26 @@ test('one self-contained HTML, exact pinned local MediaPipe model and runtime',(
  for(const id of ['bgInput','fgInput','sourceCanvas','compositeCanvas','btnExportPng','btnExportJpg'])assert.ok(html.includes('id="'+id+'"'));
 });
 
-test('illustrated SOP holds exact actual synthetic browser figures',()=>{
- const base=new URL('../site/',import.meta.url);
- const names=Object.entries({"01-import.png": "371a9d2344cad35346219bb3e87a8ca7507897e329c7c02187690c883522fe16", "02-cutout.png": "05759ec047fc963eee3112e3e5cb933d5682fadb5494d881b9d24c8875cb4e4c", "03-local-ai.png": "236a22f7fc00088cc6b3c5917db0c611a0e077b4d7962fec8f08420b41a260b6", "04-export.png": "e771bdc56d0773fd620c4c3c27ad12f057966322e2f268ed462499ff05ed29ae"});
- assert.equal(names.length,4);
- for(const [name,sha] of names){
-  const bytes=readFileSync(new URL('sop/assets/'+name,base));
-  assert.equal(bytes.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
-  assert.equal(bytes.readUInt32BE(16),1500);assert.equal(bytes.readUInt32BE(20),1050);
-  assert.equal(createHash('sha256').update(bytes).digest('hex'),sha);
-  assert.ok(readFileSync(new URL('sop/index.html',base),'utf8').includes('src="assets/'+name+'"'));
+test('published guide uses only current public catalogue original photos and actual browser receipts',()=>{
+ const receipt=JSON.parse(read('sop/assets/real-photo-guide-receipt.json'));
+ assert.equal(receipt.schema,'actual-public-catalogue-photo-guide-v1');
+ assert.equal(receipt.source.repo,'devilbats80224-pixel/gas-detector-app');
+ assert.equal(receipt.source.commit,'59bcf8b5e89b9f9f2a4c720583979c040f1be98a');
+ assert.equal(receipt.source.sourceSHA,'d92c8f206a153793821f9853291bf2c2983ce2ca6bd2426c7d4ce987368a3ab6');
+ assert.deepEqual(receipt.source.photos.map(p=>[p.name,p.sha256,p.bytes,p.width,p.height]),[
+  ['GX-2012.png','3d2b0d285e88dc74b0b6559d4a214e17e9e4339515d5ef9f435e757e9a23e39d',79073,413,445],
+  ['SP-220.webp','387b6c2a8410d5283037b0824e9ae0a3aeac5943afab130dce59b2d4899f8567',10112,1000,1000]
+ ]);
+ assert.deepEqual([receipt.desktop.run,receipt.desktop.head,receipt.desktop.frames],[52135364609,'c77508735ad508950cefa4a8b67ca282414a6cc7',16]);
+ assert.deepEqual([receipt.mobile.run,receipt.mobile.head,receipt.mobile.frames],[52135177416,'41fbca694dd611a81c9c644cfd7f9cf2c08d1df3',19]);
+ const files=[];
+ for(const d of ['desktop','mobile']){
+  const m=JSON.parse(read('sop/assets/context-'+d+'.json'));assert.deepEqual(m.realSource,receipt.source);assert.ok(!Object.hasOwn(m,'syntheticOnly'));assert.equal(m.records.length,receipt[d].frames);
+  for(const e of m.records)files.push(e.filename);
  }
+ assert.equal(new Set(files).size,35);
+ assert.deepEqual(readdirSync(new URL('sop/assets/',root)).filter(n=>n.endsWith('.png')).sort(),files.sort(),'old synthetic guide images cannot be published');
+ assert.doesNotMatch(read('sop/index.html'),/synthetic|TEST|DEMO|合成圖形/i);
 });
 
 test('AI browser refusal diagnostics classify exact terminal states without leaking error details',()=>{
@@ -58,33 +67,23 @@ test('AI browser refusal diagnostics classify exact terminal states without leak
  assert.equal(classifyPhotoAiStatus('unknown 本機 AI 上次分割耗時約 fake'),'unknown');
 });
 
-test('paired illustrated SOP has exact actual mobile and desktop figures with red boxes for every step',()=>{
- const root=new URL('../site/',import.meta.url),sop=readFileSync(new URL('sop/index.html',root),'utf8');
- const names={"mobile-01-import.png": "c17b8d8a3b93fd681f48b4c77a5d2aa6277d333843addd96ace725a5fa605afd", "mobile-02-cutout.png": "2eecad171e66f3e11dde8c38bca9992fe60d03cdfef275fa7a8b8a254e4af858", "mobile-02a-mask.png": "4ebbd8e625a90b5525879ca078ac5aea0f894d2dc1d2e4233aaa3d33633adff8", "mobile-03-local-ai.png": "0e018286a8d7a24d5447c6bb1d43f8007c0b6a9fe082a5444a3b5e805982d493", "mobile-04-export.png": "48128863047c0d8c0dada08f29b5f0cb3b20c6f4b6a4cad4fdc1843c9e8eab98"};
- const steps=[...sop.matchAll(/<section class="sop-step">([\s\S]*?)<\/section>/g)];
- assert.equal(steps.length,11);
- for(const [,step] of steps){
-  assert.match(step,/電腦操作/);assert.match(step,/手機操作/);
-  for(const [,figure] of step.matchAll(/<figure class="shot-panel"[^>]*>([\s\S]*?)<\/figure>/g))assert.match(figure,/class="red-box"/);
- }
- for(const [name,sha] of Object.entries(names)){
-  const bytes=readFileSync(new URL('sop/assets/'+name,root));
-  assert.equal(bytes.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
-  assert.equal(bytes.readUInt32BE(16),390);assert.equal(bytes.readUInt32BE(20),664);
-  assert.equal(createHash('sha256').update(bytes).digest('hex'),sha);
-  assert.ok(sop.includes('src="assets/'+name+'"'));
- }
- assert.equal(readdirSync(new URL('sop/assets/',root)).filter(n=>n.endsWith('.png')).length,41);
+test('paired illustrated SOP has exact actual current mobile and desktop figures with red boxes for every step',()=>{
+ const sop=read('sop/index.html');assert.equal(verifyGuideSource(sop,root,11,35).boxes,104);
 });
 
 test('original image crop and exact named control rectangles; reject old broad/no-name outline',()=>{
  const root=new URL('../site/',import.meta.url),sop=readFileSync(new URL('sop/index.html',root),'utf8');
- assert.ok(verifyGuideSource(sop,root,11,42).boxes>=44);
- assert.throws(()=>verifyGuideSource(sop.replace(/data-control="[^"]+"/,'data-control=""'),root,11,42));
- assert.throws(()=>verifyGuideSource(sop.replace(/data-rect="[^"]+"/,'data-rect="0,0,99999,99999"'),root,11,42));
- assert.throws(()=>verifyGuideSource(sop.replace('電腦操作','桌面版'),root,11,42));
+ assert.ok(verifyGuideSource(sop,root,11,35).boxes===104);
+ assert.throws(()=>verifyGuideSource(sop.replace(/data-control="[^"]+"/,'data-control=""'),root,11,35));
+ assert.throws(()=>verifyGuideSource(sop.replace(/data-rect="[^"]+"/,'data-rect="0,0,99999,99999"'),root,11,35));
+ assert.throws(()=>verifyGuideSource(sop.replace('電腦操作','桌面版'),root,11,35));
 });
 
-test('exact paired appendix captures for every independently exercised named control',()=>{assert.equal(verifyContextSource(read('sop/index.html'),root,["AI 塗抹/畫線", "智慧去背", "恢復完整遮罩", "顏色距離門檻", "邊緣柔化", "筆刷大小", "筆刷柔邊", "主體寬度", "主體高度", "水平位置", "垂直位置", "旋轉", "不透明度", "邊緣羽化", "去色邊", "主體模糊", "亮度", "對比", "飽和度", "色溫", "陰影濃度", "陰影模糊", "陰影水平偏移", "陰影垂直偏移", "光包覆", "光包覆擴散", "全圖顆粒", "縮小", "放大", "回到全圖", "定位主體", "更亮", "更暗", "更暖", "更冷", "融合+", "融合-", "還原融入前", "還原調整參數", "全部重設"]),32);});
+test('actual real-photo capture receipt covers all named primary and optional controls',()=>{assert.equal(verifyContextSource(read('sop/index.html'),root,["背景照片選擇", "前景照片選擇", "點背景去背", "擦除", "還原", "合成預覽畫布", "邊緣羽化", "亮度", "色溫", "陰影濃度", "自動融入背景", "放大", "回到全圖", "合成預覽畫布", "匯出 PNG", "匯出 JPG", "AI 主體點選", "AI 塗抹/畫線", "本機 AI 分割完成狀態", "智慧去背", "恢復完整遮罩", "顏色距離門檻", "邊緣柔化", "筆刷大小", "筆刷柔邊", "主體寬度", "主體高度", "水平位置", "垂直位置", "旋轉", "不透明度", "去色邊", "主體模糊", "對比", "飽和度", "光包覆", "陰影模糊", "陰影水平偏移", "陰影垂直偏移", "光包覆擴散", "全圖顆粒", "縮小", "定位主體", "更亮", "更暗", "更暖", "更冷", "融合+", "融合-", "還原融入前", "還原調整參數", "全部重設"]),35);});
+test('phone visual capture identifies actual Android engine',()=>{const r=JSON.parse(read('sop/assets/context-mobile.json'));assert.equal(r.platform,'Android Chromium');assert.match(read('sop/index.html'),/手機畫面使用 390px Android 模擬/);});
 
-test('appendix phone visual capture truthfully identifies Android platform',()=>{const r=JSON.parse(read('sop/assets/context-mobile.json'));assert.equal(r.platform,'Android Chromium');assert.match(read('sop/index.html'),/附錄手機圖示取自實際 Android Chromium 390px 模擬/);});
+test('main SOP is the actual complete photo workflow with paired operation frames',()=>{
+ const sop=read('sop/index.html');assert.ok(verifyGuideWorkflow(sop));
+ assert.throws(()=>verifyGuideWorkflow(sop.replace('步驟 3：調整主體位置與比例','步驟 3：按鈕說明')));
+ assert.throws(()=>verifyGuideWorkflow(sop.replaceAll('data-control="回到全圖"','data-control="其他"')));
+});

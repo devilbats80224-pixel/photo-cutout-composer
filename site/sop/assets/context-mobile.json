@@ -1,29 +1,297 @@
 {
-  "syntheticOnly": true,
+  "realSource": {
+    "repo": "devilbats80224-pixel/gas-detector-app",
+    "commit": "59bcf8b5e89b9f9f2a4c720583979c040f1be98a",
+    "path": "site/index.single.html",
+    "sourceSHA": "d92c8f206a153793821f9853291bf2c2983ce2ca6bd2426c7d4ce987368a3ab6",
+    "photos": [
+      {
+        "catalogue": "四合一 GX-2012",
+        "name": "GX-2012.png",
+        "mimeType": "image/png",
+        "sha256": "3d2b0d285e88dc74b0b6559d4a214e17e9e4339515d5ef9f435e757e9a23e39d",
+        "bytes": 79073,
+        "width": 413,
+        "height": 445
+      },
+      {
+        "catalogue": "小黑機 SP-220",
+        "name": "SP-220.webp",
+        "mimeType": "image/webp",
+        "sha256": "387b6c2a8410d5283037b0824e9ae0a3aeac5943afab130dce59b2d4899f8567",
+        "bytes": 10112,
+        "width": 1000,
+        "height": 1000
+      }
+    ]
+  },
   "platform": "Android Chromium",
   "appHash": "ecf07f03291d744946bb5928d42f46beb5052109e20d8024341e64c54ef5ba72",
   "records": [
     {
-      "filename": "context-mobile-ai-scribble-01.png",
-      "state": "ai-scribble",
+      "filename": "context-mobile-import-01.png",
+      "state": "import",
       "width": 390,
       "height": 844,
       "marks": [
         {
-          "control": "AI 塗抹/畫線",
+          "control": "背景照片選擇",
+          "rect": [
+            28,
+            396,
+            334,
+            52
+          ]
+        },
+        {
+          "control": "前景照片選擇",
+          "rect": [
+            28,
+            502,
+            334,
+            52
+          ]
+        }
+      ],
+      "sha256": "6357c3128fb11a439d0312fa39afae3e70e71dafa196a39d2c9dc1936a0f5cfc"
+    },
+    {
+      "filename": "context-mobile-cutout-02.png",
+      "state": "cutout",
+      "width": 390,
+      "height": 844,
+      "marks": [
+        {
+          "control": "點背景去背",
           "rect": [
             28,
             398,
             334,
             49
           ]
+        },
+        {
+          "control": "擦除",
+          "rect": [
+            28,
+            448,
+            334,
+            49
+          ]
+        },
+        {
+          "control": "還原",
+          "rect": [
+            28,
+            498,
+            334,
+            49
+          ]
         }
       ],
-      "sha256": "68c5c7a00bbbd31059c677bfeddfc3e669cd5e6d3c4e25298047404ff9c46e5e"
+      "sha256": "18eb3fb65f5487a018fc9e0512eb77551786fb2de443ca86799ea16f5583646d"
     },
     {
-      "filename": "context-mobile-mask-alternatives-02.png",
-      "state": "mask-alternatives",
+      "filename": "context-mobile-position-03.png",
+      "state": "position",
+      "width": 390,
+      "height": 844,
+      "marks": [
+        {
+          "control": "合成預覽畫布",
+          "rect": [
+            29,
+            243,
+            332,
+            358
+          ]
+        }
+      ],
+      "sha256": "1aed9648af5ed640b5992a8ca66deb39643585480621734185e30e741171c1d9"
+    },
+    {
+      "filename": "context-mobile-edge-colour-04.png",
+      "state": "edge-colour",
+      "width": 390,
+      "height": 844,
+      "marks": [
+        {
+          "control": "邊緣羽化",
+          "rect": [
+            28,
+            379,
+            334,
+            85
+          ]
+        },
+        {
+          "control": "亮度",
+          "rect": [
+            28,
+            643,
+            334,
+            85
+          ]
+        }
+      ],
+      "sha256": "55e9826dcdd0d6bf627bdf8c092b40d41b6be6d1245cc4786734bef272fc1a3a"
+    },
+    {
+      "filename": "context-mobile-edge-colour-05.png",
+      "state": "edge-colour",
+      "width": 390,
+      "height": 844,
+      "marks": [
+        {
+          "control": "色溫",
+          "rect": [
+            28,
+            379,
+            334,
+            85
+          ]
+        },
+        {
+          "control": "陰影濃度",
+          "rect": [
+            28,
+            467,
+            334,
+            85
+          ]
+        }
+      ],
+      "sha256": "08221437f5e5f389058e109137149a946c9127501ea303962e6244d31d1d9b64"
+    },
+    {
+      "filename": "context-mobile-auto-blend-06.png",
+      "state": "auto-blend",
+      "width": 390,
+      "height": 844,
+      "marks": [
+        {
+          "control": "自動融入背景",
+          "rect": [
+            28,
+            396,
+            334,
+            51
+          ]
+        }
+      ],
+      "sha256": "c69d500d414a55c55e12021977fe6896bc3bfb5cf52905dfeb7dfd19aeac2726"
+    },
+    {
+      "filename": "context-mobile-preview-07.png",
+      "state": "preview",
+      "width": 390,
+      "height": 844,
+      "marks": [
+        {
+          "control": "放大",
+          "rect": [
+            41,
+            402,
+            273,
+            40
+          ]
+        },
+        {
+          "control": "回到全圖",
+          "rect": [
+            41,
+            443,
+            273,
+            40
+          ]
+        }
+      ],
+      "sha256": "bede6f7e8b7614eab394981b327fd97029577d547ee0ee50a80eb98b5933ea99"
+    },
+    {
+      "filename": "context-mobile-preview-08.png",
+      "state": "preview",
+      "width": 390,
+      "height": 844,
+      "marks": [
+        {
+          "control": "合成預覽畫布",
+          "rect": [
+            29,
+            243,
+            332,
+            358
+          ]
+        }
+      ],
+      "sha256": "37ce64cffd5db62db77bd211dcd6c3c39f6501b85a60429253dbe25d5496d3ca"
+    },
+    {
+      "filename": "context-mobile-export-09.png",
+      "state": "export",
+      "width": 390,
+      "height": 844,
+      "marks": [
+        {
+          "control": "匯出 PNG",
+          "rect": [
+            28,
+            397,
+            334,
+            49
+          ]
+        },
+        {
+          "control": "匯出 JPG",
+          "rect": [
+            28,
+            449,
+            334,
+            49
+          ]
+        }
+      ],
+      "sha256": "0938a4f1b29a33fabbc972bb2b00438fdfe9b2a0bd4c30a1d0337c4a9198038e"
+    },
+    {
+      "filename": "context-mobile-ai-10.png",
+      "state": "ai",
+      "width": 390,
+      "height": 844,
+      "marks": [
+        {
+          "control": "AI 主體點選",
+          "rect": [
+            28,
+            398,
+            334,
+            49
+          ]
+        },
+        {
+          "control": "AI 塗抹/畫線",
+          "rect": [
+            28,
+            448,
+            334,
+            49
+          ]
+        },
+        {
+          "control": "本機 AI 分割完成狀態",
+          "rect": [
+            28,
+            602,
+            334,
+            27
+          ]
+        }
+      ],
+      "sha256": "9546f8c6eb0fa8d8cd14a3909c8cf9de87f9a9865abd94977295ef5a34645058"
+    },
+    {
+      "filename": "context-mobile-mask-tune-11.png",
+      "state": "mask-tune",
       "width": 390,
       "height": 844,
       "marks": [
@@ -44,21 +312,12 @@
             334,
             51
           ]
-        }
-      ],
-      "sha256": "c046b480ca7a635e8a7978080ae9964b90e8283af20a01969c20a1c4a9f26047"
-    },
-    {
-      "filename": "context-mobile-mask-tune-03.png",
-      "state": "mask-tune",
-      "width": 390,
-      "height": 844,
-      "marks": [
+        },
         {
           "control": "顏色距離門檻",
           "rect": [
             28,
-            380,
+            556,
             334,
             85
           ]
@@ -67,44 +326,44 @@
           "control": "邊緣柔化",
           "rect": [
             28,
-            470,
+            646,
+            334,
+            85
+          ]
+        },
+        {
+          "control": "筆刷大小",
+          "rect": [
+            28,
+            736,
             334,
             85
           ]
         }
       ],
-      "sha256": "395259ad5280f4d1977e8c653016f956c01c519ed374b17ff22ecdcc029a9d00"
+      "sha256": "c9fb4b6fcd6dae24968a6e3f7acd989066bf4a747925fe2a698807fdc2c82d4f"
     },
     {
-      "filename": "context-mobile-brush-tune-04.png",
-      "state": "brush-tune",
+      "filename": "context-mobile-mask-tune-12.png",
+      "state": "mask-tune",
       "width": 390,
       "height": 844,
       "marks": [
         {
-          "control": "筆刷大小",
+          "control": "筆刷柔邊",
           "rect": [
             28,
             380,
             334,
             85
           ]
-        },
-        {
-          "control": "筆刷柔邊",
-          "rect": [
-            28,
-            470,
-            334,
-            85
-          ]
         }
       ],
-      "sha256": "7516768df2da4a1234c69ffa2c60f1e4da8f6910103d9c84862605ac8d189608"
+      "sha256": "5b076b843fa5dda09c7cac3d39f6436dc3d503a2bda75aa221aed812d4369a27"
     },
     {
-      "filename": "context-mobile-size-05.png",
-      "state": "size",
+      "filename": "context-mobile-precise-position-13.png",
+      "state": "precise-position",
       "width": 390,
       "height": 844,
       "marks": [
@@ -125,21 +384,12 @@
             334,
             85
           ]
-        }
-      ],
-      "sha256": "089d0fb197081889842047887a58bae1cb9b600dc850bf5f019c152c94fe9327"
-    },
-    {
-      "filename": "context-mobile-position-06.png",
-      "state": "position",
-      "width": 390,
-      "height": 844,
-      "marks": [
+        },
         {
           "control": "水平位置",
           "rect": [
             28,
-            379,
+            555,
             334,
             85
           ]
@@ -148,61 +398,52 @@
           "control": "垂直位置",
           "rect": [
             28,
-            467,
+            643,
             334,
             85
           ]
-        }
-      ],
-      "sha256": "0713376de06e1cb3ff67e58590c28b22f6bb7c735d8724246482469a546c7caf"
-    },
-    {
-      "filename": "context-mobile-rotate-opacity-07.png",
-      "state": "rotate-opacity",
-      "width": 390,
-      "height": 844,
-      "marks": [
+        },
         {
           "control": "旋轉",
           "rect": [
             28,
-            379,
-            334,
-            85
-          ]
-        },
-        {
-          "control": "不透明度",
-          "rect": [
-            28,
-            467,
+            731,
             334,
             85
           ]
         }
       ],
-      "sha256": "f9acbafc44321dc1cb71f675521ab8a3271c04ce30644452e7094bbe1ff1c219"
+      "sha256": "4b5ab3ec9b8c475b6c9b1d9b567bb8f42451abc249886a286fc2597e7f55dd6b"
     },
     {
-      "filename": "context-mobile-edge-08.png",
-      "state": "edge",
+      "filename": "context-mobile-precise-position-14.png",
+      "state": "precise-position",
       "width": 390,
       "height": 844,
       "marks": [
         {
-          "control": "邊緣羽化",
+          "control": "不透明度",
           "rect": [
             28,
             379,
             334,
             85
           ]
-        },
+        }
+      ],
+      "sha256": "b60a9947298135d5813132d9f3ef1f90b90b2f8295912899b24ba147847198a7"
+    },
+    {
+      "filename": "context-mobile-advanced-effect-15.png",
+      "state": "advanced-effect",
+      "width": 390,
+      "height": 844,
+      "marks": [
         {
           "control": "去色邊",
           "rect": [
             28,
-            467,
+            379,
             334,
             85
           ]
@@ -211,25 +452,7 @@
           "control": "主體模糊",
           "rect": [
             28,
-            555,
-            334,
-            85
-          ]
-        }
-      ],
-      "sha256": "5f5d97e9db02b5ad8a96e2a129ad900168c0cedd1c9304fdb8f96c127d7104f3"
-    },
-    {
-      "filename": "context-mobile-colour-09.png",
-      "state": "colour",
-      "width": 390,
-      "height": 844,
-      "marks": [
-        {
-          "control": "亮度",
-          "rect": [
-            28,
-            379,
+            467,
             334,
             85
           ]
@@ -238,7 +461,7 @@
           "control": "對比",
           "rect": [
             28,
-            467,
+            643,
             334,
             85
           ]
@@ -247,61 +470,34 @@
           "control": "飽和度",
           "rect": [
             28,
-            555,
-            334,
-            85
-          ]
-        },
-        {
-          "control": "色溫",
-          "rect": [
-            28,
-            643,
+            731,
             334,
             85
           ]
         }
       ],
-      "sha256": "a4d320f26c5e5cf1cb4d2875dd95d96d288d48fec33266c93ac02d55f12e6b2d"
+      "sha256": "503036bb0705662bba893dc96d63b4b77779b4fde61b1f7cd545a6e4c09db7d2"
     },
     {
-      "filename": "context-mobile-shadow-strength-10.png",
-      "state": "shadow-strength",
+      "filename": "context-mobile-advanced-effect-16.png",
+      "state": "advanced-effect",
       "width": 390,
       "height": 844,
       "marks": [
-        {
-          "control": "陰影濃度",
-          "rect": [
-            28,
-            379,
-            334,
-            85
-          ]
-        },
         {
           "control": "陰影模糊",
           "rect": [
             28,
-            467,
+            379,
             334,
             85
           ]
-        }
-      ],
-      "sha256": "45ce14d27b2945c0b7e8d260df00acd543abebb3dc35ef807907cdaab8bf4d65"
-    },
-    {
-      "filename": "context-mobile-shadow-position-11.png",
-      "state": "shadow-position",
-      "width": 390,
-      "height": 844,
-      "marks": [
+        },
         {
           "control": "陰影水平偏移",
           "rect": [
             28,
-            379,
+            467,
             334,
             85
           ]
@@ -310,25 +506,16 @@
           "control": "陰影垂直偏移",
           "rect": [
             28,
-            467,
+            555,
             334,
             85
           ]
-        }
-      ],
-      "sha256": "57a97ddda1bd21249fad3562cc268c9cb3bc142c519db748529deb029b830dce"
-    },
-    {
-      "filename": "context-mobile-light-grain-12.png",
-      "state": "light-grain",
-      "width": 390,
-      "height": 844,
-      "marks": [
+        },
         {
           "control": "光包覆",
           "rect": [
             28,
-            452,
+            643,
             334,
             85
           ]
@@ -337,11 +524,20 @@
           "control": "光包覆擴散",
           "rect": [
             28,
-            540,
+            731,
             334,
             85
           ]
-        },
+        }
+      ],
+      "sha256": "33c8f68829e3db6fb78a5ae20d72731015da0e695162504d79a8502f453245d1"
+    },
+    {
+      "filename": "context-mobile-advanced-effect-17.png",
+      "state": "advanced-effect",
+      "width": 390,
+      "height": 844,
+      "marks": [
         {
           "control": "全圖顆粒",
           "rect": [
@@ -352,11 +548,11 @@
           ]
         }
       ],
-      "sha256": "161938c7c915a2bf2dbc0206a0ed1429792776fe9efb0daf8a8474f9fe189493"
+      "sha256": "750b529b2a2c4ed7e8a51e5cdb340c2aba9c7de7d402db210ceccde818672186"
     },
     {
-      "filename": "context-mobile-preview-position-13.png",
-      "state": "preview-position",
+      "filename": "context-mobile-quick-adjust-18.png",
+      "state": "quick-adjust",
       "width": 390,
       "height": 844,
       "marks": [
@@ -370,24 +566,6 @@
           ]
         },
         {
-          "control": "放大",
-          "rect": [
-            41,
-            443,
-            273,
-            40
-          ]
-        },
-        {
-          "control": "回到全圖",
-          "rect": [
-            41,
-            484,
-            273,
-            40
-          ]
-        },
-        {
           "control": "定位主體",
           "rect": [
             41,
@@ -395,21 +573,12 @@
             273,
             40
           ]
-        }
-      ],
-      "sha256": "09b6f1cf58f947a4050e2aec4f25e54876edf522b1f6c065f9e6df05e088714d"
-    },
-    {
-      "filename": "context-mobile-quick-colour-14.png",
-      "state": "quick-colour",
-      "width": 390,
-      "height": 844,
-      "marks": [
+        },
         {
           "control": "更亮",
           "rect": [
             41,
-            400,
+            32,
             308,
             44
           ]
@@ -418,7 +587,7 @@
           "control": "更暗",
           "rect": [
             41,
-            445,
+            77,
             308,
             44
           ]
@@ -427,7 +596,7 @@
           "control": "更暖",
           "rect": [
             41,
-            490,
+            122,
             308,
             44
           ]
@@ -436,25 +605,16 @@
           "control": "更冷",
           "rect": [
             41,
-            535,
+            167,
             308,
             44
           ]
-        }
-      ],
-      "sha256": "b303fd293237862723bb9ca4369881755c83330651c7e78e83c1c365bcd50271"
-    },
-    {
-      "filename": "context-mobile-quick-blend-15.png",
-      "state": "quick-blend",
-      "width": 390,
-      "height": 844,
-      "marks": [
+        },
         {
           "control": "融合+",
           "rect": [
             41,
-            399,
+            212,
             308,
             44
           ]
@@ -463,7 +623,7 @@
           "control": "融合-",
           "rect": [
             41,
-            445,
+            257,
             308,
             44
           ]
@@ -472,16 +632,16 @@
           "control": "還原融入前",
           "rect": [
             41,
-            490,
+            302,
             308,
             44
           ]
         }
       ],
-      "sha256": "f0228727ff1c01a96e4046b9f58fda345a3379055a0f87227df73d5850f223ca"
+      "sha256": "8e0ef3d67c9e902ccfb440d16b041f69895205f773c0c30a602e82b8e91e8b99"
     },
     {
-      "filename": "context-mobile-reset-16.png",
+      "filename": "context-mobile-reset-19.png",
       "state": "reset",
       "width": 390,
       "height": 844,
@@ -505,7 +665,7 @@
           ]
         }
       ],
-      "sha256": "ac3bc47d9a2a70f42a5ce887fc54e3c1eb6d92300b3b37204f1a930a007eec36"
+      "sha256": "779ceb76cae0b097b387b9a1c520360bf0c2ab7a179ca42fc1c9a7e30aea34cc"
     }
   ]
 }

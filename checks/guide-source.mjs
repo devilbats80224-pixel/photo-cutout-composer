@@ -46,3 +46,28 @@ export function verifyGuideSource(html,site,expectedSteps,expectedFigures){
  for(const id of ids)assert.ok(css.includes('[data-figure="'+id+'"] .capture{'));
  return {figures:ids.size,boxes};
 }
+
+// The main guide follows the actual complete operation, not a list of controls.
+export function verifyGuideWorkflow(html){
+ const split=html.split('<h2>功能與按鈕詳解</h2>');assert.equal(split.length,2);
+ const steps=[...split[0].matchAll(/<section class="sop-step">([\s\S]*?)<\/section>/g)];
+ const plan=[
+  ['載入背景與前景照片',['背景照片選擇','前景照片選擇']],
+  ['前景去背與修邊',['點背景去背','擦除','還原']],
+  ['調整主體位置與比例',['合成預覽畫布']],
+  ['讓主體自然融入背景',['邊緣羽化','色溫','陰影濃度']],
+  ['核對合成預覽並匯出',['回到全圖','匯出 PNG','匯出 JPG']]
+ ];
+ assert.equal(steps.length,plan.length,'main flow requires five complete operations, not optional control catalogues');
+ for(const [i,[title,controls]] of plan.entries()){
+  const step=steps[i][1];assert.ok(step.startsWith('<h3>步驟 '+(i+1)+'：'+title+'</h3>'));
+  for(const device of ['desktop','mobile']){
+   const figures=[...step.matchAll(/<figure class="shot-panel" data-figure="[^"]+" data-device="(desktop|mobile)">([\s\S]*?)<\/figure>/g)].filter(f=>f[1]===device);
+   for(const name of controls)assert.ok(figures.some(f=>f[2].includes('data-control="'+name+'"')),'actual '+name+' in step '+(i+1)+' '+device);
+  }
+ }
+ assert.equal((split[1].match(/<h3>步驟 /g)||[]).length,0,'optional controls are not mandatory numbered steps');
+ assert.ok(split[1].includes('AI 主體點選')&&split[1].includes('AI 塗抹/畫線'),'alternate AI method remains documented');
+ assert.ok(html.includes('使用現行氣體偵測器型錄的 GX-2012 及 SP-220 原始照片'),'screenshot source disclosed once');
+ return true;
+}

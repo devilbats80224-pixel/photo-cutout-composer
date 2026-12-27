@@ -1,7 +1,7 @@
-name: Targeted synthetic SOP context capture
+name: Targeted actual SOP context capture
 on:
   push:
-    branches: ['sop/contextual-operation-states']
+    branches: ['sop/contextual-operation-states', 'sop/approved-photo-capture']
 permissions:
   contents: read
 jobs:
@@ -43,7 +43,13 @@ jobs:
           SOP_CONTEXT_CAPTURE_DIR: ${{ runner.temp }}/context
           SOP_GUIDE_CAPTURE_DIR: ${{ runner.temp }}/context
         run: |
-          if test -f site/sop/assets/context-desktop.json && test -f site/sop/assets/context-mobile.json; then
+          if ! test -f site/sop/assets/real-photo-guide-receipt.json; then
+            export PHOTO_GUIDE_SOURCE="$RUNNER_TEMP/approved-gas-detector-source.html"
+            trap 'rm -f -- "$PHOTO_GUIDE_SOURCE"' EXIT
+            curl --fail --silent --show-error --max-time 45 'https://raw.githubusercontent.com/devilbats80224-pixel/gas-detector-app/59bcf8b5e89b9f9f2a4c720583979c040f1be98a/site/index.single.html' -o "$PHOTO_GUIDE_SOURCE"
+            test "$(git hash-object "$PHOTO_GUIDE_SOURCE")" = 833349677f51bcb1f81b86cfc76394e200a4aa7e
+            node checks/real-guide-capture.mjs
+          elif test -f site/sop/assets/context-desktop.json && test -f site/sop/assets/context-mobile.json; then
             node checks/context-guide-only.mjs
           else
             node checks/context-only.mjs
@@ -93,7 +99,13 @@ jobs:
           SOP_CONTEXT_CAPTURE_DIR: ${{ runner.temp }}/context
           SOP_GUIDE_CAPTURE_DIR: ${{ runner.temp }}/context
         run: |
-          if test -f site/sop/assets/context-desktop.json && test -f site/sop/assets/context-mobile.json; then
+          if ! test -f site/sop/assets/real-photo-guide-receipt.json; then
+            export PHOTO_GUIDE_SOURCE="$RUNNER_TEMP/approved-gas-detector-source.html"
+            trap 'rm -f -- "$PHOTO_GUIDE_SOURCE"' EXIT
+            curl --fail --silent --show-error --max-time 45 'https://raw.githubusercontent.com/devilbats80224-pixel/gas-detector-app/59bcf8b5e89b9f9f2a4c720583979c040f1be98a/site/index.single.html' -o "$PHOTO_GUIDE_SOURCE"
+            test "$(git hash-object "$PHOTO_GUIDE_SOURCE")" = 833349677f51bcb1f81b86cfc76394e200a4aa7e
+            node checks/real-guide-capture.mjs
+          elif test -f site/sop/assets/context-desktop.json && test -f site/sop/assets/context-mobile.json; then
             node checks/context-guide-only.mjs
           else
             node checks/context-only.mjs
