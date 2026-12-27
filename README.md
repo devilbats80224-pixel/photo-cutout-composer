@@ -1,2 +1,16 @@
-# photo-cutout-composer
-Independent self-contained browser tool with synthetic test evidence
+# 照片去背合成助手
+
+獨立單檔離線網頁。來源：LYWU 705866f6d8a887d301d3ecd13ff5c8558a97aa25 的「照片去背合成助手.html」，原始 blob fb12bc447e3d5396e3af43abaa52332a3448fcd7。只存一份可下載 index.html；沒有新增或上傳照片。原功能包括背景／前景匯入、點選及筆刷修邊、本機 AI、合成調整、PNG/JPG 匯出。
+
+## 原有本機 AI 資產及授權
+
+保留未改動的 MediaPipe Tasks Vision 0.10.32 與 MagicTouch v1 本機模型；附 Apache-2.0 授權全文與 attribution 於單檔 HTML。Runtime package 官方 [npm metadata](https://registry.npmjs.org/@mediapipe%2ftasks-vision/0.10.32) license Apache-2.0；以 [package file metadata](https://data.jsdelivr.com/v1/package/npm/@mediapipe/tasks-vision@0.10.32/flat) 逐項核對既有內嵌 JS/WASM 完全相同 SHA256。MagicTouch [官方模型](https://storage.googleapis.com/mediapipe-models/interactive_segmenter/magic_touch/float32/1/magic_touch.tflite) 版本 1、generation 1683146867404767，官方 HEAD bytes 6227884、MD5 3b1295f91561c13956cb422f714e2d07 與現有內嵌模型一致；[Google 2023 v1 Model Card](https://storage.googleapis.com/mediapipe-assets/Model%20Card%20MagicTouch.pdf) Apache-2.0，Valentin Bazarevsky / Ben Hahn。未重新下載這些大檔。
+
+| component | bytes | SHA256 |
+|---|---:|---|
+| vision_bundle.mjs | 137160 | de83c48ff329717a27aeb528d5ef5f47f077c628a5302dc483aca5b513e7464b |
+| vision_wasm_nosimd_internal.js | 204669 | 9f8fc960e363f0fb2f42f7937b97ae9cf9a5630490f71031fa90caa9bb121938 |
+| vision_wasm_nosimd_internal.wasm | 10647962 | 924274fcd5ac8985f6570a8573e7971b7bd2d580ba1b8f3beb0ba8f95db6347c |
+| magic_touch.tflite | 6227884 | e24338a717c1b7ad8d159666677ef400babb7f33b8ad60c4d96db4ecf694cd25 |
+
+在裝置本機做合成編輯，僅使用自己有權處理的圖片；不作身分辨識、監控或安全判斷。預定 GitHub Pages，必須在 PR 最新 CI 實測綠燈與發布驗收後才指向新入口。原入口保留。SOP 位於 site/sop/，圖示為實際合成介面；GitHub Actions run 52092262333 head 148983f372183de33bd893307b0d9a74c67e1125 artifact 17968493311（ZIP SHA256 188fde26c8bae253aa7c57730cf95c7ef2832d3d21d6b0e67d9158685f4c8be0）。原始下載與匯出測試均為合成資料。
