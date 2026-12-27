@@ -36,8 +36,15 @@ jobs:
           # Official Google Fonts Noto Sans TC (SIL OFL); CI only, never included in the app artifact.
           set -euo pipefail
           font="$RUNNER_TEMP/NotoSansTC.ttf"
-          curl --fail --silent --show-error --location --max-time 60 \
-            'https://raw.githubusercontent.com/google/fonts/b950a7257470b900078f2bf3223823a8602de7e1/ofl/notosanstc/NotoSansTC%5Bwght%5D.ttf' -o "$font"
+          if ! curl --fail --silent --show-error --location --max-time 60 \
+            'https://raw.githubusercontent.com/google/fonts/b950a7257470b900078f2bf3223823a8602de7e1/ofl/notosanstc/NotoSansTC%5Bwght%5D.ttf' -o "$font"; then
+            echo 'Official raw font unavailable; use same immutable official Git blob API once.'
+            blob="$RUNNER_TEMP/NotoSansTC.blob.json"
+            curl --fail --silent --show-error --location --max-time 60 \
+              'https://api.github.com/repos/google/fonts/git/blobs/82943579ad39c281212df8f14ac999824694a6ab' -o "$blob"
+            node -e 'const fs=require("node:fs"),assert=require("node:assert/strict");const v=JSON.parse(fs.readFileSync(process.argv[1],"utf8"));assert.equal(v.sha,"82943579ad39c281212df8f14ac999824694a6ab");assert.equal(v.size,11941968);assert.equal(v.encoding,"base64");fs.writeFileSync(process.argv[2],Buffer.from(v.content,"base64"));' "$blob" "$font"
+            rm -- "$blob"
+          fi
           test "$(wc -c < "$font")" -eq 11941968
           test "$(git hash-object "$font")" = 82943579ad39c281212df8f14ac999824694a6ab
           mkdir -p "$HOME/.local/share/fonts"
@@ -71,7 +78,7 @@ jobs:
           retention-days: 1
   mobile:
     name: iPhone WebKit actual app regression
-    runs-on: macos-15
+    runs-on: macos-15-intel
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
