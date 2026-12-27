@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {verifyContextSource} from './context-source.mjs';
-import { verifyGuideSource } from './guide-source.mjs';
+import { verifyGuideSource, verifyGuideWorkflow } from './guide-source.mjs';
 import { readFileSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import vm from 'node:vm';
@@ -87,4 +87,10 @@ test('original image crop and exact named control rectangles; reject old broad/n
 
 test('exact paired appendix captures for every independently exercised named control',()=>{assert.equal(verifyContextSource(read('sop/index.html'),root,["AI 塗抹/畫線", "智慧去背", "恢復完整遮罩", "顏色距離門檻", "邊緣柔化", "筆刷大小", "筆刷柔邊", "主體寬度", "主體高度", "水平位置", "垂直位置", "旋轉", "不透明度", "邊緣羽化", "去色邊", "主體模糊", "亮度", "對比", "飽和度", "色溫", "陰影濃度", "陰影模糊", "陰影水平偏移", "陰影垂直偏移", "光包覆", "光包覆擴散", "全圖顆粒", "縮小", "放大", "回到全圖", "定位主體", "更亮", "更暗", "更暖", "更冷", "融合+", "融合-", "還原融入前", "還原調整參數", "全部重設"]),32);});
 
-test('appendix phone visual capture truthfully identifies Android platform',()=>{const r=JSON.parse(read('sop/assets/context-mobile.json'));assert.equal(r.platform,'Android Chromium');assert.match(read('sop/index.html'),/附錄手機圖示取自實際 Android Chromium 390px 模擬/);});
+test('phone visual capture truthfully identifies each platform',()=>{const r=JSON.parse(read('sop/assets/context-mobile.json'));assert.equal(r.platform,'Android Chromium');assert.match(read('sop/index.html'),/手機畫面取自 iPhone WebKit 或 Android Chromium 390px 模擬/);assert.match(read('sop/index.html'),/實際手機畫面（圖1：Android Chromium、圖2：iPhone WebKit）/);});
+
+test('main SOP is the actual complete photo workflow with paired operation frames',()=>{
+ const sop=read('sop/index.html');assert.ok(verifyGuideWorkflow(sop));
+ assert.throws(()=>verifyGuideWorkflow(sop.replace('步驟 3：調整主體位置與比例','步驟 3：按鈕說明')));
+ assert.throws(()=>verifyGuideWorkflow(sop.replaceAll('data-control="回到全圖"','data-control="其他"')));
+});
