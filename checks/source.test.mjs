@@ -1,10 +1,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import {verifyContextSource} from './context-source.mjs';
 import { verifyGuideSource } from './guide-source.mjs';
 import { readFileSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import vm from 'node:vm';
 import { classifyPhotoAiStatus } from './ai-status.mjs';
+const root=new URL('../site/',import.meta.url);
+const read=name=>readFileSync(new URL(name,root),'utf8');
 const html=readFileSync(new URL('../site/index.html',import.meta.url),'utf8');
 test('one self-contained HTML, exact pinned local MediaPipe model and runtime',()=>{
  const start=html.indexOf('id="localAiAssets">')+'id="localAiAssets">'.length;
@@ -59,7 +62,7 @@ test('paired illustrated SOP has exact actual mobile and desktop figures with re
  const root=new URL('../site/',import.meta.url),sop=readFileSync(new URL('sop/index.html',root),'utf8');
  const names={"mobile-01-import.png": "c17b8d8a3b93fd681f48b4c77a5d2aa6277d333843addd96ace725a5fa605afd", "mobile-02-cutout.png": "2eecad171e66f3e11dde8c38bca9992fe60d03cdfef275fa7a8b8a254e4af858", "mobile-02a-mask.png": "4ebbd8e625a90b5525879ca078ac5aea0f894d2dc1d2e4233aaa3d33633adff8", "mobile-03-local-ai.png": "0e018286a8d7a24d5447c6bb1d43f8007c0b6a9fe082a5444a3b5e805982d493", "mobile-04-export.png": "48128863047c0d8c0dada08f29b5f0cb3b20c6f4b6a4cad4fdc1843c9e8eab98"};
  const steps=[...sop.matchAll(/<section class="sop-step">([\s\S]*?)<\/section>/g)];
- assert.equal(steps.length,4);
+ assert.equal(steps.length,11);
  for(const [,step] of steps){
   assert.match(step,/電腦操作/);assert.match(step,/手機操作/);
   for(const [,figure] of step.matchAll(/<figure class="shot-panel"[^>]*>([\s\S]*?)<\/figure>/g))assert.match(figure,/class="red-box"/);
@@ -71,13 +74,17 @@ test('paired illustrated SOP has exact actual mobile and desktop figures with re
   assert.equal(createHash('sha256').update(bytes).digest('hex'),sha);
   assert.ok(sop.includes('src="assets/'+name+'"'));
  }
- assert.equal(readdirSync(new URL('sop/assets/',root)).filter(n=>n.endsWith('.png')).length,9);
+ assert.equal(readdirSync(new URL('sop/assets/',root)).filter(n=>n.endsWith('.png')).length,41);
 });
 
 test('original image crop and exact named control rectangles; reject old broad/no-name outline',()=>{
  const root=new URL('../site/',import.meta.url),sop=readFileSync(new URL('sop/index.html',root),'utf8');
- assert.ok(verifyGuideSource(sop,root,4,10).boxes>=10);
- assert.throws(()=>verifyGuideSource(sop.replace(/data-control="[^"]+"/,'data-control=""'),root,4,10));
- assert.throws(()=>verifyGuideSource(sop.replace(/data-rect="[^"]+"/,'data-rect="0,0,99999,99999"'),root,4,10));
- assert.throws(()=>verifyGuideSource(sop.replace('電腦操作','桌面版'),root,4,10));
+ assert.ok(verifyGuideSource(sop,root,11,42).boxes>=44);
+ assert.throws(()=>verifyGuideSource(sop.replace(/data-control="[^"]+"/,'data-control=""'),root,11,42));
+ assert.throws(()=>verifyGuideSource(sop.replace(/data-rect="[^"]+"/,'data-rect="0,0,99999,99999"'),root,11,42));
+ assert.throws(()=>verifyGuideSource(sop.replace('電腦操作','桌面版'),root,11,42));
 });
+
+test('exact paired appendix captures for every independently exercised named control',()=>{assert.equal(verifyContextSource(read('sop/index.html'),root,["AI 塗抹/畫線", "智慧去背", "恢復完整遮罩", "顏色距離門檻", "邊緣柔化", "筆刷大小", "筆刷柔邊", "主體寬度", "主體高度", "水平位置", "垂直位置", "旋轉", "不透明度", "邊緣羽化", "去色邊", "主體模糊", "亮度", "對比", "飽和度", "色溫", "陰影濃度", "陰影模糊", "陰影水平偏移", "陰影垂直偏移", "光包覆", "光包覆擴散", "全圖顆粒", "縮小", "放大", "回到全圖", "定位主體", "更亮", "更暗", "更暖", "更冷", "融合+", "融合-", "還原融入前", "還原調整參數", "全部重設"]),32);});
+
+test('appendix phone visual capture truthfully identifies Android platform',()=>{const r=JSON.parse(read('sop/assets/context-mobile.json'));assert.equal(r.platform,'Android Chromium');assert.match(read('sop/index.html'),/附錄手機圖示取自實際 Android Chromium 390px 模擬/);});

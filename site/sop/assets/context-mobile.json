@@ -1,0 +1,511 @@
+{
+  "syntheticOnly": true,
+  "platform": "Android Chromium",
+  "appHash": "ecf07f03291d744946bb5928d42f46beb5052109e20d8024341e64c54ef5ba72",
+  "records": [
+    {
+      "filename": "context-mobile-ai-scribble-01.png",
+      "state": "ai-scribble",
+      "width": 390,
+      "height": 844,
+      "marks": [
+        {
+          "control": "AI 塗抹/畫線",
+          "rect": [
+            28,
+            398,
+            334,
+            49
+          ]
+        }
+      ],
+      "sha256": "68c5c7a00bbbd31059c677bfeddfc3e669cd5e6d3c4e25298047404ff9c46e5e"
+    },
+    {
+      "filename": "context-mobile-mask-alternatives-02.png",
+      "state": "mask-alternatives",
+      "width": 390,
+      "height": 844,
+      "marks": [
+        {
+          "control": "智慧去背",
+          "rect": [
+            28,
+            398,
+            334,
+            49
+          ]
+        },
+        {
+          "control": "恢復完整遮罩",
+          "rect": [
+            28,
+            448,
+            334,
+            51
+          ]
+        }
+      ],
+      "sha256": "c046b480ca7a635e8a7978080ae9964b90e8283af20a01969c20a1c4a9f26047"
+    },
+    {
+      "filename": "context-mobile-mask-tune-03.png",
+      "state": "mask-tune",
+      "width": 390,
+      "height": 844,
+      "marks": [
+        {
+          "control": "顏色距離門檻",
+          "rect": [
+            28,
+            380,
+            334,
+            85
+          ]
+        },
+        {
+          "control": "邊緣柔化",
+          "rect": [
+            28,
+            470,
+            334,
+            85
+          ]
+        }
+      ],
+      "sha256": "395259ad5280f4d1977e8c653016f956c01c519ed374b17ff22ecdcc029a9d00"
+    },
+    {
+      "filename": "context-mobile-brush-tune-04.png",
+      "state": "brush-tune",
+      "width": 390,
+      "height": 844,
+      "marks": [
+        {
+          "control": "筆刷大小",
+          "rect": [
+            28,
+            380,
+            334,
+            85
+          ]
+        },
+        {
+          "control": "筆刷柔邊",
+          "rect": [
+            28,
+            470,
+            334,
+            85
+          ]
+        }
+      ],
+      "sha256": "7516768df2da4a1234c69ffa2c60f1e4da8f6910103d9c84862605ac8d189608"
+    },
+    {
+      "filename": "context-mobile-size-05.png",
+      "state": "size",
+      "width": 390,
+      "height": 844,
+      "marks": [
+        {
+          "control": "主體寬度",
+          "rect": [
+            28,
+            379,
+            334,
+            85
+          ]
+        },
+        {
+          "control": "主體高度",
+          "rect": [
+            28,
+            467,
+            334,
+            85
+          ]
+        }
+      ],
+      "sha256": "089d0fb197081889842047887a58bae1cb9b600dc850bf5f019c152c94fe9327"
+    },
+    {
+      "filename": "context-mobile-position-06.png",
+      "state": "position",
+      "width": 390,
+      "height": 844,
+      "marks": [
+        {
+          "control": "水平位置",
+          "rect": [
+            28,
+            379,
+            334,
+            85
+          ]
+        },
+        {
+          "control": "垂直位置",
+          "rect": [
+            28,
+            467,
+            334,
+            85
+          ]
+        }
+      ],
+      "sha256": "0713376de06e1cb3ff67e58590c28b22f6bb7c735d8724246482469a546c7caf"
+    },
+    {
+      "filename": "context-mobile-rotate-opacity-07.png",
+      "state": "rotate-opacity",
+      "width": 390,
+      "height": 844,
+      "marks": [
+        {
+          "control": "旋轉",
+          "rect": [
+            28,
+            379,
+            334,
+            85
+          ]
+        },
+        {
+          "control": "不透明度",
+          "rect": [
+            28,
+            467,
+            334,
+            85
+          ]
+        }
+      ],
+      "sha256": "f9acbafc44321dc1cb71f675521ab8a3271c04ce30644452e7094bbe1ff1c219"
+    },
+    {
+      "filename": "context-mobile-edge-08.png",
+      "state": "edge",
+      "width": 390,
+      "height": 844,
+      "marks": [
+        {
+          "control": "邊緣羽化",
+          "rect": [
+            28,
+            379,
+            334,
+            85
+          ]
+        },
+        {
+          "control": "去色邊",
+          "rect": [
+            28,
+            467,
+            334,
+            85
+          ]
+        },
+        {
+          "control": "主體模糊",
+          "rect": [
+            28,
+            555,
+            334,
+            85
+          ]
+        }
+      ],
+      "sha256": "5f5d97e9db02b5ad8a96e2a129ad900168c0cedd1c9304fdb8f96c127d7104f3"
+    },
+    {
+      "filename": "context-mobile-colour-09.png",
+      "state": "colour",
+      "width": 390,
+      "height": 844,
+      "marks": [
+        {
+          "control": "亮度",
+          "rect": [
+            28,
+            379,
+            334,
+            85
+          ]
+        },
+        {
+          "control": "對比",
+          "rect": [
+            28,
+            467,
+            334,
+            85
+          ]
+        },
+        {
+          "control": "飽和度",
+          "rect": [
+            28,
+            555,
+            334,
+            85
+          ]
+        },
+        {
+          "control": "色溫",
+          "rect": [
+            28,
+            643,
+            334,
+            85
+          ]
+        }
+      ],
+      "sha256": "a4d320f26c5e5cf1cb4d2875dd95d96d288d48fec33266c93ac02d55f12e6b2d"
+    },
+    {
+      "filename": "context-mobile-shadow-strength-10.png",
+      "state": "shadow-strength",
+      "width": 390,
+      "height": 844,
+      "marks": [
+        {
+          "control": "陰影濃度",
+          "rect": [
+            28,
+            379,
+            334,
+            85
+          ]
+        },
+        {
+          "control": "陰影模糊",
+          "rect": [
+            28,
+            467,
+            334,
+            85
+          ]
+        }
+      ],
+      "sha256": "45ce14d27b2945c0b7e8d260df00acd543abebb3dc35ef807907cdaab8bf4d65"
+    },
+    {
+      "filename": "context-mobile-shadow-position-11.png",
+      "state": "shadow-position",
+      "width": 390,
+      "height": 844,
+      "marks": [
+        {
+          "control": "陰影水平偏移",
+          "rect": [
+            28,
+            379,
+            334,
+            85
+          ]
+        },
+        {
+          "control": "陰影垂直偏移",
+          "rect": [
+            28,
+            467,
+            334,
+            85
+          ]
+        }
+      ],
+      "sha256": "57a97ddda1bd21249fad3562cc268c9cb3bc142c519db748529deb029b830dce"
+    },
+    {
+      "filename": "context-mobile-light-grain-12.png",
+      "state": "light-grain",
+      "width": 390,
+      "height": 844,
+      "marks": [
+        {
+          "control": "光包覆",
+          "rect": [
+            28,
+            452,
+            334,
+            85
+          ]
+        },
+        {
+          "control": "光包覆擴散",
+          "rect": [
+            28,
+            540,
+            334,
+            85
+          ]
+        },
+        {
+          "control": "全圖顆粒",
+          "rect": [
+            28,
+            628,
+            334,
+            85
+          ]
+        }
+      ],
+      "sha256": "161938c7c915a2bf2dbc0206a0ed1429792776fe9efb0daf8a8474f9fe189493"
+    },
+    {
+      "filename": "context-mobile-preview-position-13.png",
+      "state": "preview-position",
+      "width": 390,
+      "height": 844,
+      "marks": [
+        {
+          "control": "縮小",
+          "rect": [
+            41,
+            402,
+            273,
+            40
+          ]
+        },
+        {
+          "control": "放大",
+          "rect": [
+            41,
+            443,
+            273,
+            40
+          ]
+        },
+        {
+          "control": "回到全圖",
+          "rect": [
+            41,
+            484,
+            273,
+            40
+          ]
+        },
+        {
+          "control": "定位主體",
+          "rect": [
+            41,
+            525,
+            273,
+            40
+          ]
+        }
+      ],
+      "sha256": "09b6f1cf58f947a4050e2aec4f25e54876edf522b1f6c065f9e6df05e088714d"
+    },
+    {
+      "filename": "context-mobile-quick-colour-14.png",
+      "state": "quick-colour",
+      "width": 390,
+      "height": 844,
+      "marks": [
+        {
+          "control": "更亮",
+          "rect": [
+            41,
+            400,
+            308,
+            44
+          ]
+        },
+        {
+          "control": "更暗",
+          "rect": [
+            41,
+            445,
+            308,
+            44
+          ]
+        },
+        {
+          "control": "更暖",
+          "rect": [
+            41,
+            490,
+            308,
+            44
+          ]
+        },
+        {
+          "control": "更冷",
+          "rect": [
+            41,
+            535,
+            308,
+            44
+          ]
+        }
+      ],
+      "sha256": "b303fd293237862723bb9ca4369881755c83330651c7e78e83c1c365bcd50271"
+    },
+    {
+      "filename": "context-mobile-quick-blend-15.png",
+      "state": "quick-blend",
+      "width": 390,
+      "height": 844,
+      "marks": [
+        {
+          "control": "融合+",
+          "rect": [
+            41,
+            399,
+            308,
+            44
+          ]
+        },
+        {
+          "control": "融合-",
+          "rect": [
+            41,
+            445,
+            308,
+            44
+          ]
+        },
+        {
+          "control": "還原融入前",
+          "rect": [
+            41,
+            490,
+            308,
+            44
+          ]
+        }
+      ],
+      "sha256": "f0228727ff1c01a96e4046b9f58fda345a3379055a0f87227df73d5850f223ca"
+    },
+    {
+      "filename": "context-mobile-reset-16.png",
+      "state": "reset",
+      "width": 390,
+      "height": 844,
+      "marks": [
+        {
+          "control": "還原調整參數",
+          "rect": [
+            28,
+            397,
+            334,
+            49
+          ]
+        },
+        {
+          "control": "全部重設",
+          "rect": [
+            28,
+            343,
+            334,
+            51
+          ]
+        }
+      ],
+      "sha256": "ac3bc47d9a2a70f42a5ce887fc54e3c1eb6d92300b3b37204f1a930a007eec36"
+    }
+  ]
+}

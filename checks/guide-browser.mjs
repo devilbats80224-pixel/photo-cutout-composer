@@ -30,6 +30,7 @@ export async function verifyGuideBrowser(browser,site,mobile,mobileOpts,expected
     const mistakes=[];const rect=(s)=>s.split(',').map(Number);
     const near=(a,b)=>Math.abs(a-b)<=1.0;
     const figures=[...document.querySelectorAll('figure[data-figure]')];let boxes=0;
+    if(document.querySelector('.full-original')||document.body.textContent.includes('查看完整原始截圖'))mistakes.push('raw-link');
     if(document.documentElement.scrollWidth>innerWidth+1)mistakes.push('page-overflow');
     for(const step of document.querySelectorAll('.sop-step')){
      const names=[...step.querySelectorAll('h4.device-label')].map(e=>e.textContent.trim());
@@ -39,11 +40,11 @@ export async function verifyGuideBrowser(browser,site,mobile,mobileOpts,expected
      const id=f.dataset.figure,c=f.querySelector('.capture'),im=c.querySelector('img'),a=c.getBoundingClientRect(),b=im.getBoundingClientRect();
      const [x,y,w,h]=rect(c.dataset.crop),[sw,sh]=rect(c.dataset.source),scale=a.width/w;
      if(a.width<=0||a.height<=0||b.width<=0||b.height<=0||im.naturalWidth!==sw||im.naturalHeight!==sh||!near(a.height,h*scale)||!near(b.width,sw*scale)||!near(b.height,sh*scale)||!near(b.left,a.left-x*scale)||!near(b.top,a.top-y*scale))mistakes.push(id+':crop');
-     if(a.width<Math.min(w,innerWidth-65)||a.left<0||a.right>innerWidth+.5||getComputedStyle(c).overflow!=='hidden')mistakes.push(id+':phone-readable');
+     if(a.width<Math.min(w,f.clientWidth)-1||a.left<0||a.right>innerWidth+.5||getComputedStyle(c).overflow!=='hidden')mistakes.push(id+':phone-readable');
      for(const r of c.querySelectorAll('.red-box')){
       const [rx,ry,rw,rh]=rect(r.dataset.rect),z=r.getBoundingClientRect(),style=getComputedStyle(r);
-      if(!r.dataset.control||!near(z.left,a.left+(rx-x)*scale)||!near(z.top,a.top+(ry-y)*scale)||!near(z.width,rw*scale)||!near(z.height,rh*scale))mistakes.push(id+':control-rect');
-      if(parseFloat(style.borderTopWidth)<5||style.borderTopColor!=='rgb(240, 0, 32)'||style.display==='none'||style.visibility==='hidden'||z.left<a.left-.5||z.top<a.top-.5||z.right>a.right+.5||z.bottom>a.bottom+.5)mistakes.push(id+':red-visibility');
+      if(!r.dataset.control||!r.dataset.number||!near(z.left,a.left+(rx-x)*scale)||!near(z.top,a.top+(ry-y)*scale)||!near(z.width,rw*scale)||!near(z.height,rh*scale))mistakes.push(id+':control-rect');
+      if(parseFloat(style.outlineWidth)<4||style.outlineColor!=='rgb(240, 0, 32)'||style.display==='none'||style.visibility==='hidden'||z.left<a.left-.5||z.top<a.top-.5||z.right>a.right+.5||z.bottom>a.bottom+.5)mistakes.push(id+':red-visibility');
       boxes++;
      }
     }
@@ -53,11 +54,11 @@ export async function verifyGuideBrowser(browser,site,mobile,mobileOpts,expected
    assert.deepEqual(result.mistakes,[], 'actual guide geometry at '+width+'px');
    console.log('Actual guide crop / named red controls',width,'px',result.count,'figures',result.boxes,'boxes');
    // One temporary visual review artifact, only guide crops, not repeat app screenshots.
-   if(mobile&&width===375&&process.env.SOP_GUIDE_CAPTURE_DIR){
+   if(((mobile&&width===375)||(!mobile&&width===1280))&&process.env.SOP_GUIDE_CAPTURE_DIR){
     mkdirSync(process.env.SOP_GUIDE_CAPTURE_DIR,{recursive:true});
-    for(const id of result.ids){
+    for(const id of result.ids.filter(id=>id.startsWith(mobile?'mobile-':'desktop-'))){
      assert.match(id,/^(desktop|mobile)-[0-9]{2}-[0-9]{2}$/);
-     const target=page.locator('[data-figure="'+id+'"] .capture');
+     const target=page.locator('[data-figure="'+id+'"]');
      await target.scrollIntoViewIfNeeded();
      await target.screenshot({path:resolve(process.env.SOP_GUIDE_CAPTURE_DIR,id+'.png'),scale:'css'});
     }

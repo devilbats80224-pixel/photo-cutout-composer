@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {verifyPhotoAppendix} from './photo-appendix.mjs';
 import { verifyGuideBrowser } from './guide-browser.mjs';
 import { verifyResponsiveApp } from './responsive-browser.mjs';
 import { createServer } from 'node:http';
@@ -19,7 +20,7 @@ const ios=process.env.SOP_MOBILE==='1';
 assert.ok(!(android&&ios));
 const mobile=android||ios;
 const device=android?'android':ios?'ios':'desktop';
-const mobileOpts=android?{...devices['Pixel 7']}:ios?{...devices['iPhone 13']}:{ };
+const mobileOpts=android?{...devices['Pixel 7'],...(process.env.SOP_APPENDIX_CAPTURE_DIR?{viewport:{width:390,height:844}}:{})}:ios?{...devices['iPhone 13']}:{ };
 let browser;
 async function shot(page,name){if(capture){mkdirSync(capture,{recursive:true});await page.screenshot({path:resolve(capture,(mobile?'mobile-':'')+name),scale:mobile?'css':'device'});}}
 async function synthetic(page,kind){
@@ -80,6 +81,7 @@ try{
  if(mobile)await page.locator('#btnExportPng').scrollIntoViewIfNeeded();
  await shot(page,'04-export.png');
  assert.deepEqual(egress,[]);assert.deepEqual(browserErrors,[]);
+ await verifyPhotoAppendix(page,site,mobile,synthetic);
  if(mobile)await verifyResponsiveApp(page,'photo',device);
  await context.close();
  const offline=await browser.newContext({...mobileOpts,...(mobile?{}:{viewport:{width:950,height:800}}),offline:!ios});
@@ -105,6 +107,6 @@ try{
  }
  assert.deepEqual(offlineEgress,[],'standalone image interaction made an external request');
  await offline.close();
- await verifyGuideBrowser(browser,site,mobile,mobileOpts,10);
+ await verifyGuideBrowser(browser,site,mobile,mobileOpts,42);
  console.log('Actual synthetic photo import, sample cutout, embedded local AI, PNG/JPG export and offline single file PASS');
 }finally{await browser?.close();await new Promise(r=>server.close(r));}

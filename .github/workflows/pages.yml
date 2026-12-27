@@ -55,6 +55,7 @@ jobs:
       - name: Actual hosted and single-file browser regression
         id: browser
         env:
+          SOP_APPENDIX_CAPTURE_DIR: ${{ github.event_name == 'pull_request' && github.head_ref == 'sop/coherent-workflow-appendix' && hashFiles('site/sop/assets/appendix-desktop-*.png') == '' && format('{0}/appendix-desktop', runner.temp) || '' }}
           CAPTURE_REQUESTED: ${{ github.event_name == 'pull_request' && github.head_ref == 'migration/synthetic-sop-capture' }}
         run: |
           set -o pipefail
@@ -71,6 +72,7 @@ jobs:
       - name: Actual Android mobile Chromium interaction and responsive regression
         env:
           SOP_ANDROID: '1'
+          SOP_APPENDIX_CAPTURE_DIR: ${{ github.event_name == 'pull_request' && github.head_ref == 'sop/coherent-workflow-appendix' && hashFiles('site/sop/assets/appendix-mobile-*.png') == '' && format('{0}/appendix-android', runner.temp) || '' }}
         run: |
           set -o pipefail
           node checks/browser.mjs 2>&1 | tee "$RUNNER_TEMP/android.log" || {
@@ -87,9 +89,25 @@ jobs:
           path: ${{ runner.temp }}/synthetic-sop/*.png
           if-no-files-found: error
           retention-days: 1
+      - name: Actual synthetic Android phone appendix control crops
+        if: github.event_name == 'pull_request' && github.head_ref == 'sop/coherent-workflow-appendix' && hashFiles('site/sop/assets/appendix-mobile-*.png') == ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: synthetic-appendix-android
+          path: ${{ runner.temp }}/appendix-android
+          if-no-files-found: error
+          retention-days: 7
+      - name: Actual synthetic desktop appendix control crops
+        if: github.event_name == 'pull_request' && github.head_ref == 'sop/coherent-workflow-appendix' && hashFiles('site/sop/assets/appendix-desktop-*.png') == ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: synthetic-appendix-desktop
+          path: ${{ runner.temp }}/appendix-desktop
+          if-no-files-found: error
+          retention-days: 7
   mobile:
     name: iPhone WebKit actual app regression
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -106,6 +124,7 @@ jobs:
         id: mobile-test
         env:
           SOP_MOBILE: '1'
+          SOP_APPENDIX_CAPTURE_DIR: ${{ github.event_name == 'pull_request' && github.head_ref == 'sop/coherent-workflow-appendix' && hashFiles('site/sop/assets/appendix-mobile-*.png') == '' && format('{0}/appendix-mobile', runner.temp) || '' }}
           GUIDE_REVIEW_REQUESTED: ${{ github.event_name == 'pull_request' && (contains(github.event.pull_request.labels.*.name, 'sop-guide-visual-review') || github.head_ref == 'sop/desktop-mobile-annotations') }}
           CAPTURE_REQUESTED: ${{ github.event_name == 'pull_request' && (contains(github.event.pull_request.labels.*.name, 'mobile-sop-capture') || github.head_ref == 'sop/desktop-mobile-annotations') }}
         run: |
@@ -140,6 +159,14 @@ jobs:
           path: ${{ runner.temp }}/guide-review/*.png
           if-no-files-found: error
           retention-days: 1
+      - name: Actual synthetic mobile appendix control crops
+        if: github.event_name == 'pull_request' && github.head_ref == 'sop/coherent-workflow-appendix' && hashFiles('site/sop/assets/appendix-mobile-*.png') == ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: synthetic-appendix-mobile
+          path: ${{ runner.temp }}/appendix-mobile
+          if-no-files-found: error
+          retention-days: 7
   deploy:
     name: Publish verified Pages artifact
     needs: [validate, mobile]
