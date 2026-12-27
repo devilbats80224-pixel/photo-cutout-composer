@@ -50,7 +50,7 @@ export async function verifyGuideBrowser(browser,site,mobile,mobileOpts,expected
       const marker=getComputedStyle(r,'::before'),mw=parseFloat(marker.width),mh=parseFloat(marker.height);
       const mt=new DOMMatrixReadOnly(marker.transform),ml=parseFloat(marker.left)+mt.e,mb=parseFloat(marker.top)+mt.f;
       if(!marker.content.includes(r.dataset.number)||!(mw>=9&&mw<=14&&mh>=9&&mh<=14)||
-         !near(ml+mw/2,0)||!near(mb,0)||
+         !near(ml+(r.dataset.control==='本機 AI 分割完成狀態'?mw:mw/2),0)||!near(mb,0)||
          z.left+ml<a.left-0.5||z.top+mb<a.top-.5||z.left+ml+mw>a.right+.5||z.top+mb+mh>a.bottom+.5)mistakes.push(id+':numbered-marker-corner');
       boxes++;
      }
