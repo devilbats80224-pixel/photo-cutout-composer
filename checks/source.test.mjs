@@ -86,4 +86,6 @@ test('main SOP is the actual complete photo workflow with paired operation frame
  const sop=read('sop/index.html');assert.ok(verifyGuideWorkflow(sop));
  assert.throws(()=>verifyGuideWorkflow(sop.replace('步驟 3：調整主體位置與比例','步驟 3：按鈕說明')));
  assert.throws(()=>verifyGuideWorkflow(sop.replaceAll('data-control="回到全圖"','data-control="其他"')));
+ assert.throws(()=>verifyGuideWorkflow(sop.replace('明暗差','明暗')));
+ assert.throws(()=>verifyGuideWorkflow(sop.replace('只改變預覽視角','更改輸出尺寸')));
 });
