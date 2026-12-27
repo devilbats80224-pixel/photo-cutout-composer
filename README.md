@@ -14,3 +14,11 @@
 | magic_touch.tflite | 6227884 | e24338a717c1b7ad8d159666677ef400babb7f33b8ad60c4d96db4ecf694cd25 |
 
 在裝置本機做合成編輯，僅使用自己有權處理的圖片；不作身分辨識、監控或安全判斷。預定 GitHub Pages，必須在 PR 最新 CI 實測綠燈與發布驗收後才指向新入口。原入口保留。SOP 位於 site/sop/，圖示為實際合成介面；GitHub Actions run 52092262333 head 148983f372183de33bd893307b0d9a74c67e1125 artifact 17968493311（ZIP SHA256 188fde26c8bae253aa7c57730cf95c7ef2832d3d21d6b0e67d9158685f4c8be0）。原始下載與匯出測試均為合成資料。
+
+手機實測：GitHub Actions run 52096902386、head d7f8773894214a95377ff3372f70502f935e8b9a、macOS ARM / iPhone 13 WebKit、artifact 17971395684（ZIP SHA256 f28cf9c64425b17936c87f17fae52e1fc111cf233064957f9a230bd672df3312），五張實際合成截圖；實際內嵌 AI 分割、PNG/JPG 匯出及離線單檔驗收成功。保留既有四張桌面實測原圖，各步以紅框標註。
+
+圖文 SOP：原始桌面與手機合成實測 PNG 不變；以實際截圖像素範圍裁切並以 5px 紅框標註各自操作項目。電腦操作／手機操作直接顯示，手機 375、390、430px 寬度以實際 WebKit 驗證裁切、紅框位置、厚度、可讀尺寸和整頁無橫向溢出；完整原圖可另開。
+
+手機相容性驗收：實際 Playwright iPhone WebKit 與 Android Pixel Chromium 模擬裝置，沿用完整操作測試，另外在 320、375、390、430px 直向及 844×390 橫向實際操作，確認頁面、對話框、圖片或表格內部捲動；清楚區分裝置模擬與實體手機。
+
+手機 Safari 相容性維持 Playwright 1.58.2 WebKit、macOS ARM 與 iPhone 13 模擬視窗，並非實體 iPhone。已實測 Ubuntu 24.04／Linux WebKit 於原內嵌 AI 執行階段回報 graphics failure（run 52103692613）；原模型使用 CPU 推論但仍需要 WebGL 影像處理，故該環境不取代原 ARM 必要測試。完整實際 AI、離線單檔、相容性與 CSP 圖文測試均保留。

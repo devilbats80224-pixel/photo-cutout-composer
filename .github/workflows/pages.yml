@@ -36,8 +36,15 @@ jobs:
           # Official Google Fonts Noto Sans TC (SIL OFL); CI only, never included in the app artifact.
           set -euo pipefail
           font="$RUNNER_TEMP/NotoSansTC.ttf"
-          curl --fail --silent --show-error --location --max-time 60 \
-            'https://raw.githubusercontent.com/google/fonts/b950a7257470b900078f2bf3223823a8602de7e1/ofl/notosanstc/NotoSansTC%5Bwght%5D.ttf' -o "$font"
+          if ! curl --fail --silent --show-error --location --max-time 60 \
+            'https://raw.githubusercontent.com/google/fonts/b950a7257470b900078f2bf3223823a8602de7e1/ofl/notosanstc/NotoSansTC%5Bwght%5D.ttf' -o "$font"; then
+            echo 'Official raw font unavailable; use same immutable official Git blob API once.'
+            blob="$RUNNER_TEMP/NotoSansTC.blob.json"
+            curl --fail --silent --show-error --location --max-time 60 \
+              'https://api.github.com/repos/google/fonts/git/blobs/82943579ad39c281212df8f14ac999824694a6ab' -o "$blob"
+            node -e 'const fs=require("node:fs"),assert=require("node:assert/strict");const v=JSON.parse(fs.readFileSync(process.argv[1],"utf8"));assert.equal(v.sha,"82943579ad39c281212df8f14ac999824694a6ab");assert.equal(v.size,11941968);assert.equal(v.encoding,"base64");fs.writeFileSync(process.argv[2],Buffer.from(v.content,"base64"));' "$blob" "$font"
+            rm -- "$blob"
+          fi
           test "$(wc -c < "$font")" -eq 11941968
           test "$(git hash-object "$font")" = 82943579ad39c281212df8f14ac999824694a6ab
           mkdir -p "$HOME/.local/share/fonts"
@@ -61,6 +68,17 @@ jobs:
             printf '```\n' >> "$GITHUB_STEP_SUMMARY"
             exit 1
           }
+      - name: Actual Android mobile Chromium interaction and responsive regression
+        env:
+          SOP_ANDROID: '1'
+        run: |
+          set -o pipefail
+          node checks/browser.mjs 2>&1 | tee "$RUNNER_TEMP/android.log" || {
+            printf '### Android mobile browser regression failed\nExpected: actual emulated Android Chromium app interactions and responsive viewport at 320,375,390,430px plus landscape.\nActual / first failed assertion:\n```\n' >> "$GITHUB_STEP_SUMMARY"
+            head -100 "$RUNNER_TEMP/android.log" >> "$GITHUB_STEP_SUMMARY"
+            printf '```\n' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          }
       - name: Upload opt-in synthetic SOP captures
         if: steps.browser.outputs.capture == 'true'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -69,9 +87,62 @@ jobs:
           path: ${{ runner.temp }}/synthetic-sop/*.png
           if-no-files-found: error
           retention-days: 1
+  mobile:
+    name: iPhone WebKit actual app regression
+    runs-on: macos-15
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Install exact browser-test dependency
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Install exact WebKit on hosted macOS
+        run: npx playwright install webkit
+      - name: Actual iPhone 13 viewport WebKit regression
+        id: mobile-test
+        env:
+          SOP_MOBILE: '1'
+          GUIDE_REVIEW_REQUESTED: ${{ github.event_name == 'pull_request' && (contains(github.event.pull_request.labels.*.name, 'sop-guide-visual-review') || github.head_ref == 'sop/desktop-mobile-annotations') }}
+          CAPTURE_REQUESTED: ${{ github.event_name == 'pull_request' && (contains(github.event.pull_request.labels.*.name, 'mobile-sop-capture') || github.head_ref == 'sop/desktop-mobile-annotations') }}
+        run: |
+          set -o pipefail
+          if [ "$CAPTURE_REQUESTED" = true ] && ! compgen -G "site/sop/assets/mobile-*.png" >/dev/null; then
+            export SOP_CAPTURE_DIR="$RUNNER_TEMP/mobile-sop"
+            echo "capture=true" >> "$GITHUB_OUTPUT"
+          fi
+          if [ "$GUIDE_REVIEW_REQUESTED" = true ]; then
+            export SOP_GUIDE_CAPTURE_DIR="$RUNNER_TEMP/guide-review"
+            echo "guide=true" >> "$GITHUB_OUTPUT"
+          fi
+          node checks/browser.mjs 2>&1 | tee "$RUNNER_TEMP/mobile.log" || {
+            printf '### Mobile browser regression failed\nExpected: actual iPhone viewport WebKit app and self-contained offline path.\nActual / first failed assertion:\n```\n' >> "$GITHUB_STEP_SUMMARY"
+            head -100 "$RUNNER_TEMP/mobile.log" >> "$GITHUB_STEP_SUMMARY"
+            printf '```\n' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          }
+      - name: Upload opt-in actual mobile synthetic captures
+        if: steps.mobile-test.outputs.capture == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: synthetic-mobile-sop-captures
+          path: ${{ runner.temp }}/mobile-sop/*.png
+          if-no-files-found: error
+          retention-days: 1
+      - name: Upload actual annotated guide visual review
+        if: steps.mobile-test.outputs.guide == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: synthetic-guide-redboxes
+          path: ${{ runner.temp }}/guide-review/*.png
+          if-no-files-found: error
+          retention-days: 1
   deploy:
     name: Publish verified Pages artifact
-    needs: validate
+    needs: [validate, mobile]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 5

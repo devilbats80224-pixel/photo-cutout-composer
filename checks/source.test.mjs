@@ -1,8 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { verifyGuideSource } from './guide-source.mjs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import vm from 'node:vm';
+import { classifyPhotoAiStatus } from './ai-status.mjs';
 const html=readFileSync(new URL('../site/index.html',import.meta.url),'utf8');
 test('one self-contained HTML, exact pinned local MediaPipe model and runtime',()=>{
  const start=html.indexOf('id="localAiAssets">')+'id="localAiAssets">'.length;
@@ -39,4 +41,43 @@ test('illustrated SOP holds exact actual synthetic browser figures',()=>{
   assert.equal(createHash('sha256').update(bytes).digest('hex'),sha);
   assert.ok(readFileSync(new URL('sop/index.html',base),'utf8').includes('src="assets/'+name+'"'));
  }
+});
+
+test('AI browser refusal diagnostics classify exact terminal states without leaking error details',()=>{
+ assert.equal(classifyPhotoAiStatus('本機 AI 上次分割耗時約 461 ms。'),'complete');
+ assert.equal(classifyPhotoAiStatus('本機 AI 初始化中。第一次需等待。'),'initializing');
+ assert.equal(classifyPhotoAiStatus('本機 AI 已就緒。'),'ready');
+ assert.equal(classifyPhotoAiStatus('本機 AI 資產已內嵌。'),'not-started');
+ assert.equal(classifyPhotoAiStatus('本機 AI 執行失敗：WebGL unavailable private path'),'execute-failed-graphics');
+ assert.equal(classifyPhotoAiStatus('本機 AI 初始化失敗：WebAssembly decoder'), 'init-failed-wasm');
+ assert.equal(classifyPhotoAiStatus('本機 AI 執行失敗：blob:private path'),'execute-failed-module');
+ assert.equal(classifyPhotoAiStatus('本機 AI 執行失敗：other private path'),'execute-failed-other');
+ assert.equal(classifyPhotoAiStatus('unknown 本機 AI 上次分割耗時約 fake'),'unknown');
+});
+
+test('paired illustrated SOP has exact actual mobile and desktop figures with red boxes for every step',()=>{
+ const root=new URL('../site/',import.meta.url),sop=readFileSync(new URL('sop/index.html',root),'utf8');
+ const names={"mobile-01-import.png": "c17b8d8a3b93fd681f48b4c77a5d2aa6277d333843addd96ace725a5fa605afd", "mobile-02-cutout.png": "2eecad171e66f3e11dde8c38bca9992fe60d03cdfef275fa7a8b8a254e4af858", "mobile-02a-mask.png": "4ebbd8e625a90b5525879ca078ac5aea0f894d2dc1d2e4233aaa3d33633adff8", "mobile-03-local-ai.png": "0e018286a8d7a24d5447c6bb1d43f8007c0b6a9fe082a5444a3b5e805982d493", "mobile-04-export.png": "48128863047c0d8c0dada08f29b5f0cb3b20c6f4b6a4cad4fdc1843c9e8eab98"};
+ const steps=[...sop.matchAll(/<section class="sop-step">([\s\S]*?)<\/section>/g)];
+ assert.equal(steps.length,4);
+ for(const [,step] of steps){
+  assert.match(step,/電腦操作/);assert.match(step,/手機操作/);
+  for(const [,figure] of step.matchAll(/<figure class="shot-panel"[^>]*>([\s\S]*?)<\/figure>/g))assert.match(figure,/class="red-box"/);
+ }
+ for(const [name,sha] of Object.entries(names)){
+  const bytes=readFileSync(new URL('sop/assets/'+name,root));
+  assert.equal(bytes.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+  assert.equal(bytes.readUInt32BE(16),390);assert.equal(bytes.readUInt32BE(20),664);
+  assert.equal(createHash('sha256').update(bytes).digest('hex'),sha);
+  assert.ok(sop.includes('src="assets/'+name+'"'));
+ }
+ assert.equal(readdirSync(new URL('sop/assets/',root)).filter(n=>n.endsWith('.png')).length,9);
+});
+
+test('original image crop and exact named control rectangles; reject old broad/no-name outline',()=>{
+ const root=new URL('../site/',import.meta.url),sop=readFileSync(new URL('sop/index.html',root),'utf8');
+ assert.ok(verifyGuideSource(sop,root,4,10).boxes>=10);
+ assert.throws(()=>verifyGuideSource(sop.replace(/data-control="[^"]+"/,'data-control=""'),root,4,10));
+ assert.throws(()=>verifyGuideSource(sop.replace(/data-rect="[^"]+"/,'data-rect="0,0,99999,99999"'),root,4,10));
+ assert.throws(()=>verifyGuideSource(sop.replace('電腦操作','桌面版'),root,4,10));
 });
