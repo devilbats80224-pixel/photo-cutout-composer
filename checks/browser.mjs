@@ -68,11 +68,17 @@ try{
  await shot(page,'04-export.png');
  assert.deepEqual(egress,[]);assert.deepEqual(browserErrors,[]);
  await context.close();
- const offline=await browser.newContext({...mobileOpts,...(mobile?{}:{viewport:{width:950,height:800}}),offline:true});
+ const offline=await browser.newContext({...mobileOpts,...(mobile?{}:{viewport:{width:950,height:800}}),offline:!mobile});
+ // WebKit 26 headless cannot navigate a local file while Playwright offline emulation is enabled.
+ // Keep ALL network schemes denied from the start; then emulate offline after actual local-file load.
+ const offlineEgress=[];
+ if(mobile)await offline.route('**/*',async route=>{const u=route.request().url();if(u.startsWith('file:')||u.startsWith('blob:')||u.startsWith('data:'))await route.continue();else{offlineEgress.push('blocked');await route.abort();}});
  const standalone=await offline.newPage();await standalone.goto(pathToFileURL(resolve(site,'index.html')).href);
+ if(mobile)await offline.setOffline(true);
  await standalone.locator('#fgInput').waitFor({state:'visible'});
  await standalone.locator('#fgInput').setInputFiles(await synthetic(standalone,'fg'));
  await standalone.waitForFunction(()=>document.getElementById('fgMeta').textContent.includes('fg-synthetic.png'));
+ assert.deepEqual(offlineEgress,[],'local single-file made an external request');
  await offline.close();
  console.log('Actual synthetic photo import, sample cutout, embedded local AI, PNG/JPG export and offline single file PASS');
 }finally{await browser?.close();await new Promise(r=>server.close(r));}
