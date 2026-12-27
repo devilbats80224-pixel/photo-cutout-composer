@@ -45,12 +45,12 @@ export async function verifyGuideBrowser(browser,site,mobile,mobileOpts,expected
       const [rx,ry,rw,rh]=rect(r.dataset.rect),z=r.getBoundingClientRect(),style=getComputedStyle(r);
       if(!r.dataset.control||!r.dataset.number||!near(z.left,a.left+(rx-x)*scale)||!near(z.top,a.top+(ry-y)*scale)||!near(z.width,rw*scale)||!near(z.height,rh*scale))mistakes.push(id+':control-rect');
       if(parseFloat(style.outlineWidth)<4||style.outlineColor!=='rgb(240, 0, 32)'||style.display==='none'||style.visibility==='hidden'||z.left<a.left-.5||z.top<a.top-.5||z.right>a.right+.5||z.bottom>a.bottom+.5)mistakes.push(id+':red-visibility');
-      // The numbered marker belongs to the frame corner, not preceding text.
+      // The numbered marker belongs to the frame corner and stays below its top edge.
       // Computed pseudo-element geometry checks the real painted badge offset.
       const marker=getComputedStyle(r,'::before'),mw=parseFloat(marker.width),mh=parseFloat(marker.height);
       const mt=new DOMMatrixReadOnly(marker.transform),ml=parseFloat(marker.left)+mt.e,mb=parseFloat(marker.top)+mt.f;
       if(!marker.content.includes(r.dataset.number)||!(mw>=9&&mw<=14&&mh>=9&&mh<=14)||
-         !near(ml+mw/2,0)||!near(mb+mh/2,0)||
+         !near(ml+mw/2,0)||!near(mb,0)||
          z.left+ml<a.left-0.5||z.top+mb<a.top-.5||z.left+ml+mw>a.right+.5||z.top+mb+mh>a.bottom+.5)mistakes.push(id+':numbered-marker-corner');
       boxes++;
      }
