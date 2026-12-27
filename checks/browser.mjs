@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {verifyPhotoAppendix} from './photo-appendix.mjs';
 import { verifyGuideBrowser } from './guide-browser.mjs';
 import { verifyResponsiveApp } from './responsive-browser.mjs';
 import { createServer } from 'node:http';
@@ -80,6 +81,7 @@ try{
  if(mobile)await page.locator('#btnExportPng').scrollIntoViewIfNeeded();
  await shot(page,'04-export.png');
  assert.deepEqual(egress,[]);assert.deepEqual(browserErrors,[]);
+ await verifyPhotoAppendix(page,site,mobile,synthetic);
  if(mobile)await verifyResponsiveApp(page,'photo',device);
  await context.close();
  const offline=await browser.newContext({...mobileOpts,...(mobile?{}:{viewport:{width:950,height:800}}),offline:!ios});
