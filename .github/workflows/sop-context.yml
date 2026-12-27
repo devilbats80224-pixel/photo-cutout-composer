@@ -1,7 +1,7 @@
 name: Targeted synthetic SOP context capture
 on:
   push:
-    branches: ['sop/contextual-operation-states']
+    branches: ['sop/contextual-operation-states', 'sop/approved-photo-capture']
 permissions:
   contents: read
 jobs:
