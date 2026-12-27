@@ -30,13 +30,21 @@ jobs:
       - name: Install exact browser-test dependency
         run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Install exact Chromium without unrelated OS upgrades
+        run: npx playwright install chromium
+      - name: Install exact open Traditional Chinese test font
         run: |
-          npx playwright install chromium
-          # The next mandatory browser test launches the exact browser and fails if runtime libraries are missing.
-          if ! fc-list :lang=zh-tw | grep . >/dev/null; then
-            printf '### Browser font prerequisite missing\nExpected: installed Traditional Chinese display font for actual synthetic SOP captures.\nActual: runner has no zh-tw font.\n' >> "$GITHUB_STEP_SUMMARY"
-            exit 1
-          fi
+          # Official Google Fonts Noto Sans TC (SIL OFL); CI only, never included in the app artifact.
+          set -euo pipefail
+          font="$RUNNER_TEMP/NotoSansTC.ttf"
+          curl --fail --silent --show-error --location --max-time 60 \
+            'https://raw.githubusercontent.com/google/fonts/b950a7257470b900078f2bf3223823a8602de7e1/ofl/notosanstc/NotoSansTC%5Bwght%5D.ttf' -o "$font"
+          test "$(wc -c < "$font")" -eq 11941968
+          test "$(git hash-object "$font")" = 82943579ad39c281212df8f14ac999824694a6ab
+          mkdir -p "$HOME/.local/share/fonts"
+          mv "$font" "$HOME/.local/share/fonts/NotoSansTC-ci.ttf"
+          fc-cache -f "$HOME/.local/share/fonts"
+          fc-match -f '%{family}\n' 'Noto Sans TC' | grep 'Noto Sans TC'
+          fc-list :lang=zh-tw | grep 'Noto Sans TC' >/dev/null
       - name: Actual hosted and single-file browser regression
         id: browser
         env:
