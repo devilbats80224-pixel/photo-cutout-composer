@@ -78,7 +78,7 @@ jobs:
           retention-days: 1
   mobile:
     name: iPhone WebKit actual app regression
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -95,12 +95,17 @@ jobs:
         id: mobile-test
         env:
           SOP_MOBILE: '1'
+          GUIDE_REVIEW_REQUESTED: ${{ github.event_name == 'pull_request' && (contains(github.event.pull_request.labels.*.name, 'sop-guide-visual-review') || github.head_ref == 'sop/desktop-mobile-annotations') }}
           CAPTURE_REQUESTED: ${{ github.event_name == 'pull_request' && (contains(github.event.pull_request.labels.*.name, 'mobile-sop-capture') || github.head_ref == 'sop/desktop-mobile-annotations') }}
         run: |
           set -o pipefail
           if [ "$CAPTURE_REQUESTED" = true ] && ! compgen -G "site/sop/assets/mobile-*.png" >/dev/null; then
             export SOP_CAPTURE_DIR="$RUNNER_TEMP/mobile-sop"
             echo "capture=true" >> "$GITHUB_OUTPUT"
+          fi
+          if [ "$GUIDE_REVIEW_REQUESTED" = true ]; then
+            export SOP_GUIDE_CAPTURE_DIR="$RUNNER_TEMP/guide-review"
+            echo "guide=true" >> "$GITHUB_OUTPUT"
           fi
           node checks/browser.mjs 2>&1 | tee "$RUNNER_TEMP/mobile.log" || {
             printf '### Mobile browser regression failed\nExpected: actual iPhone viewport WebKit app and self-contained offline path.\nActual / first failed assertion:\n```\n' >> "$GITHUB_STEP_SUMMARY"
@@ -114,6 +119,14 @@ jobs:
         with:
           name: synthetic-mobile-sop-captures
           path: ${{ runner.temp }}/mobile-sop/*.png
+          if-no-files-found: error
+          retention-days: 1
+      - name: Upload actual annotated guide visual review
+        if: steps.mobile-test.outputs.guide == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: synthetic-guide-redboxes
+          path: ${{ runner.temp }}/guide-review/*.png
           if-no-files-found: error
           retention-days: 1
   deploy:

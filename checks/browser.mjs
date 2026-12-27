@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { verifyGuideBrowser } from './guide-browser.mjs';
 import { createServer } from 'node:http';
 import { readFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath,pathToFileURL } from 'node:url';
@@ -98,5 +99,6 @@ try{
  }
  assert.deepEqual(offlineEgress,[],'standalone image interaction made an external request');
  await offline.close();
+ await verifyGuideBrowser(browser,site,mobile,mobileOpts,10);
  console.log('Actual synthetic photo import, sample cutout, embedded local AI, PNG/JPG export and offline single file PASS');
 }finally{await browser?.close();await new Promise(r=>server.close(r));}
