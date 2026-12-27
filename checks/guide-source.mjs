@@ -1,5 +1,12 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+// Explicit source regression complements actual browser pseudo-element geometry.
+export function verifyGuideBadgeSource(css){
+ assert.match(css,/\.red-box::before\{[^}]*left:0;top:0;transform:translateX\(-50%\);[^}]*width:14px;height:14px;/,'badge must anchor at its own frame corner without projecting above it');
+ // Status text intentionally starts flush inside its frame. The actual left gutter is blank.
+ assert.ok(css.includes('.red-box[data-control="本機 AI 分割完成狀態"]::before{transform:translateX(-100%)}'),'status badge belongs in the adjacent empty gutter, not over text');
+ assert.doesNotMatch(css,/\.red-box(?:\[[^\]]+\])?::before\{[^}]*translateY\(/,'badge must not project above a prior unrelated control');
+}
 const numbers=(value,n)=>{const a=value.split(',').map(Number);assert.equal(a.length,n);assert.ok(a.every(Number.isSafeInteger));return a;};
 export function verifyGuideSource(html,site,expectedSteps,expectedFigures){
  const steps=[...html.matchAll(/<section class="sop-step">([\s\S]*?)<\/section>/g)];
@@ -35,7 +42,7 @@ export function verifyGuideSource(html,site,expectedSteps,expectedFigures){
  assert.equal(ids.size,expectedFigures);
  assert.ok(!/查看完整原始截圖|class="full-original"/.test(html));
  assert.ok(html.includes('<link rel="stylesheet" href="guide.css">'));assert.ok(!/\bstyle=|<style/i.test(html),'guide must work with inline CSS blocked');
- const css=readFileSync(new URL('sop/guide.css',site),'utf8');assert.ok(css.includes('outline:4px solid #f00020'));
+ const css=readFileSync(new URL('sop/guide.css',site),'utf8');assert.ok(css.includes('outline:4px solid #f00020'));verifyGuideBadgeSource(css);
  for(const id of ids)assert.ok(css.includes('[data-figure="'+id+'"] .capture{'));
  return {figures:ids.size,boxes};
 }
