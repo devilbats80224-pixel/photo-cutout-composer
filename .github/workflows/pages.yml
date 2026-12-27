@@ -78,7 +78,7 @@ jobs:
           retention-days: 1
   mobile:
     name: iPhone WebKit actual app regression
-    runs-on: macos-15-intel
+    runs-on: macos-15
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683

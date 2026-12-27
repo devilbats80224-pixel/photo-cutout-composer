@@ -4,6 +4,7 @@ import { readFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath,pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
 import { chromium, webkit, devices } from 'playwright';
+import { classifyPhotoAiStatus } from './ai-status.mjs';
 const site=fileURLToPath(new URL('../site/',import.meta.url));
 const html=readFileSync(resolve(site,'index.html'));
 const server=createServer((req,res)=>{if(req.url==='/'||req.url==='/index.html'){res.setHeader('content-type','text/html; charset=utf-8');res.end(html);}else{res.writeHead(404);res.end();}});
@@ -54,7 +55,13 @@ try{
  await page.locator('[data-mask-mode="ai"]').click();
  await source.scrollIntoViewIfNeeded();box=await source.boundingBox();
  await source.click({position:{x:Math.round(box.width*.50),y:Math.round(box.height*.50)}});
- await page.waitForFunction(()=>document.getElementById('aiStatus').textContent.includes('本機 AI 上次分割耗時'),{},{timeout:90000});
+ try{
+  await page.waitForFunction(()=>{const s=document.getElementById('aiStatus').textContent;return s.startsWith('本機 AI 上次分割耗時約 ')||s.startsWith('本機 AI 初始化失敗：')||s.startsWith('本機 AI 執行失敗：');},{},{timeout:90000});
+ }catch(error){
+  if(error?.name!=='TimeoutError')throw error;
+  assert.fail('Expected actual embedded AI within original 90s; first observed stage: '+classifyPhotoAiStatus(await page.locator('#aiStatus').textContent()));
+ }
+ assert.equal(classifyPhotoAiStatus(await page.locator('#aiStatus').textContent()),'complete','Actual embedded AI must finish, not merely initialize');
  if(mobile)await page.locator('#aiStatus').scrollIntoViewIfNeeded();
  await shot(page,'03-local-ai.png');
  await page.locator('#btnAutoBlend').click();

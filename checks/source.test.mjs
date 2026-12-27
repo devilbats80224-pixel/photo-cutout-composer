@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import vm from 'node:vm';
+import { classifyPhotoAiStatus } from './ai-status.mjs';
 const html=readFileSync(new URL('../site/index.html',import.meta.url),'utf8');
 test('one self-contained HTML, exact pinned local MediaPipe model and runtime',()=>{
  const start=html.indexOf('id="localAiAssets">')+'id="localAiAssets">'.length;
@@ -39,4 +40,16 @@ test('illustrated SOP holds exact actual synthetic browser figures',()=>{
   assert.equal(createHash('sha256').update(bytes).digest('hex'),sha);
   assert.ok(readFileSync(new URL('sop/index.html',base),'utf8').includes('src="assets/'+name+'"'));
  }
+});
+
+test('AI browser refusal diagnostics classify exact terminal states without leaking error details',()=>{
+ assert.equal(classifyPhotoAiStatus('本機 AI 上次分割耗時約 461 ms。'),'complete');
+ assert.equal(classifyPhotoAiStatus('本機 AI 初始化中。第一次需等待。'),'initializing');
+ assert.equal(classifyPhotoAiStatus('本機 AI 已就緒。'),'ready');
+ assert.equal(classifyPhotoAiStatus('本機 AI 資產已內嵌。'),'not-started');
+ assert.equal(classifyPhotoAiStatus('本機 AI 執行失敗：WebGL unavailable private path'),'execute-failed-graphics');
+ assert.equal(classifyPhotoAiStatus('本機 AI 初始化失敗：WebAssembly decoder'), 'init-failed-wasm');
+ assert.equal(classifyPhotoAiStatus('本機 AI 執行失敗：blob:private path'),'execute-failed-module');
+ assert.equal(classifyPhotoAiStatus('本機 AI 執行失敗：other private path'),'execute-failed-other');
+ assert.equal(classifyPhotoAiStatus('unknown 本機 AI 上次分割耗時約 fake'),'unknown');
 });
