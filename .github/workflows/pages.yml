@@ -68,6 +68,17 @@ jobs:
             printf '```\n' >> "$GITHUB_STEP_SUMMARY"
             exit 1
           }
+      - name: Actual Android mobile Chromium interaction and responsive regression
+        env:
+          SOP_ANDROID: '1'
+        run: |
+          set -o pipefail
+          node checks/browser.mjs 2>&1 | tee "$RUNNER_TEMP/android.log" || {
+            printf '### Android mobile browser regression failed\nExpected: actual emulated Android Chromium app interactions and responsive viewport at 320,375,390,430px plus landscape.\nActual / first failed assertion:\n```\n' >> "$GITHUB_STEP_SUMMARY"
+            head -100 "$RUNNER_TEMP/android.log" >> "$GITHUB_STEP_SUMMARY"
+            printf '```\n' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          }
       - name: Upload opt-in synthetic SOP captures
         if: steps.browser.outputs.capture == 'true'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

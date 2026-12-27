@@ -33,6 +33,8 @@ export function verifyGuideSource(html,site,expectedSteps,expectedFigures){
   }
  }
  assert.equal(ids.size,expectedFigures);
- assert.ok(html.includes('border:5px solid #f00020'));
+ assert.ok(html.includes('<link rel="stylesheet" href="guide.css">'));assert.ok(!/\bstyle=|<style/i.test(html),'guide must work with inline CSS blocked');
+ const css=readFileSync(new URL('sop/guide.css',site),'utf8');assert.ok(css.includes('border:5px solid #f00020'));
+ for(const id of ids)assert.ok(css.includes('[data-figure="'+id+'"] .capture{'));
  return {figures:ids.size,boxes};
 }

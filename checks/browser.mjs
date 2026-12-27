@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { verifyGuideBrowser } from './guide-browser.mjs';
+import { verifyResponsiveApp } from './responsive-browser.mjs';
 import { createServer } from 'node:http';
 import { readFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath,pathToFileURL } from 'node:url';
@@ -13,8 +14,12 @@ await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const base='http://127.0.0.1:'+server.address().port;
 const egress=[],browserErrors=[];
 const capture=process.env.SOP_CAPTURE_DIR;
-const mobile=process.env.SOP_MOBILE==='1';
-const mobileOpts=mobile?{...devices['iPhone 13']}:{ };
+const android=process.env.SOP_ANDROID==='1';
+const ios=process.env.SOP_MOBILE==='1';
+assert.ok(!(android&&ios));
+const mobile=android||ios;
+const device=android?'android':ios?'ios':'desktop';
+const mobileOpts=android?{...devices['Pixel 7']}:ios?{...devices['iPhone 13']}:{ };
 let browser;
 async function shot(page,name){if(capture){mkdirSync(capture,{recursive:true});await page.screenshot({path:resolve(capture,(mobile?'mobile-':'')+name),scale:mobile?'css':'device'});}}
 async function synthetic(page,kind){
@@ -30,8 +35,8 @@ async function synthetic(page,kind){
 }
 async function readDownload(download){const stream=await download.createReadStream();const a=[];for await(const b of stream)a.push(b);return Buffer.concat(a);}
 try{
- browser=await (mobile?webkit:chromium).launch({headless:true});
- console.log('Browser device',mobile?'iPhone 13 emulated WebKit':'desktop Chromium',browser.version());
+ browser=await (ios?webkit:chromium).launch({headless:true});
+ console.log('Browser device',android?'Android Pixel 7 emulated Chromium':ios?'iPhone 13 emulated WebKit':'desktop Chromium',browser.version());
  const context=await browser.newContext({...mobileOpts,...(mobile?{}:{viewport:{width:1500,height:1050}}),acceptDownloads:true});
  await context.route('**/*',async route=>{
   const u=route.request().url();
@@ -75,12 +80,13 @@ try{
  if(mobile)await page.locator('#btnExportPng').scrollIntoViewIfNeeded();
  await shot(page,'04-export.png');
  assert.deepEqual(egress,[]);assert.deepEqual(browserErrors,[]);
+ if(mobile)await verifyResponsiveApp(page,'photo',device);
  await context.close();
- const offline=await browser.newContext({...mobileOpts,...(mobile?{}:{viewport:{width:950,height:800}}),offline:!mobile});
+ const offline=await browser.newContext({...mobileOpts,...(mobile?{}:{viewport:{width:950,height:800}}),offline:!ios});
  // WebKit 26 headless cannot navigate a local file while Playwright offline emulation is enabled.
  // Keep ALL network schemes denied from the start; then emulate offline after actual local-file load.
  const offlineEgress=[];
- if(mobile)await offline.route('**/*',async route=>{const u=route.request().url();if(u.startsWith('file:')||u.startsWith('blob:')||u.startsWith('data:'))await route.continue();else{offlineEgress.push('blocked');await route.abort();}});
+ if(ios)await offline.route('**/*',async route=>{const u=route.request().url();if(u.startsWith('file:')||u.startsWith('blob:')||u.startsWith('data:'))await route.continue();else{offlineEgress.push('blocked');await route.abort();}});
  const standalone=await offline.newPage();await standalone.goto(pathToFileURL(resolve(site,'index.html')).href);
  await standalone.locator('#fgInput').waitFor({state:'visible'});
  await standalone.locator('#fgInput').setInputFiles(await synthetic(standalone,'fg'));

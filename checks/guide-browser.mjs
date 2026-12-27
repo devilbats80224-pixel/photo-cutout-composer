@@ -7,9 +7,9 @@ import { resolve } from 'node:path';
 export async function verifyGuideBrowser(browser,site,mobile,mobileOpts,expectedFigures){
  const server=createServer((req,res)=>{
   const path=new URL(req.url,'http://127.0.0.1').pathname;
-  const file=path==='/sop/'?'sop/index.html':/^\/sop\/assets\/[a-z0-9-]+\.png$/.test(path)?path.slice(1):null;
+  const file=path==='/sop/'?'sop/index.html':path==='/sop/guide.css'?'sop/guide.css':/^\/sop\/assets\/[a-z0-9-]+\.png$/.test(path)?path.slice(1):null;
   if(!file){res.writeHead(404);res.end();return;}
-  try{res.setHeader('content-type',file.endsWith('.png')?'image/png':'text/html; charset=utf-8');res.end(readFileSync(resolve(site,file)));}
+  try{res.setHeader('Content-Security-Policy',"default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'");res.setHeader('content-type',file.endsWith('.png')?'image/png':file.endsWith('.css')?'text/css; charset=utf-8':'text/html; charset=utf-8');res.end(readFileSync(resolve(site,file)));}
   catch{res.writeHead(404);res.end();}
  });
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
@@ -38,7 +38,7 @@ export async function verifyGuideBrowser(browser,site,mobile,mobileOpts,expected
     for(const f of figures){
      const id=f.dataset.figure,c=f.querySelector('.capture'),im=c.querySelector('img'),a=c.getBoundingClientRect(),b=im.getBoundingClientRect();
      const [x,y,w,h]=rect(c.dataset.crop),[sw,sh]=rect(c.dataset.source),scale=a.width/w;
-     if(im.naturalWidth!==sw||im.naturalHeight!==sh||!near(a.height,h*scale)||!near(b.width,sw*scale)||!near(b.height,sh*scale)||!near(b.left,a.left-x*scale)||!near(b.top,a.top-y*scale))mistakes.push(id+':crop');
+     if(a.width<=0||a.height<=0||b.width<=0||b.height<=0||im.naturalWidth!==sw||im.naturalHeight!==sh||!near(a.height,h*scale)||!near(b.width,sw*scale)||!near(b.height,sh*scale)||!near(b.left,a.left-x*scale)||!near(b.top,a.top-y*scale))mistakes.push(id+':crop');
      if(a.width<Math.min(w,innerWidth-65)||a.left<0||a.right>innerWidth+.5||getComputedStyle(c).overflow!=='hidden')mistakes.push(id+':phone-readable');
      for(const r of c.querySelectorAll('.red-box')){
       const [rx,ry,rw,rh]=rect(r.dataset.rect),z=r.getBoundingClientRect(),style=getComputedStyle(r);
