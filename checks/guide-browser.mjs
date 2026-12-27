@@ -61,7 +61,7 @@ export async function verifyGuideBrowser(browser,site,mobile,mobileOpts,expected
    assert.deepEqual(result.mistakes,[], 'actual guide geometry at '+width+'px');
    console.log('Actual guide crop / named red controls',width,'px',result.count,'figures',result.boxes,'boxes');
    // One temporary visual review artifact, only guide crops, not repeat app screenshots.
-   if(((mobile&&width===375)||(!mobile&&width===1280))&&process.env.SOP_GUIDE_CAPTURE_DIR){
+   if(((mobile&&width===390)||(!mobile&&width===1280))&&process.env.SOP_GUIDE_CAPTURE_DIR){
     mkdirSync(process.env.SOP_GUIDE_CAPTURE_DIR,{recursive:true});
     for(const id of result.ids.filter(id=>id.startsWith(mobile?'mobile-':'desktop-'))){
      assert.match(id,/^(desktop|mobile)-[0-9]{2}-[0-9]{2}$/);
