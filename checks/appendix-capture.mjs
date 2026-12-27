@@ -46,6 +46,6 @@ export function appendixCapture(page,site,device){
   assert.ok(marks.every(z=>z.rect[0]>=0&&z.rect[1]>=0&&z.rect[0]+z.rect[2]<=width&&z.rect[1]+z.rect[3]<=height));
   records.push({filename,width,height,marks,sha256:createHash('sha256').update(bytes).digest('hex')});
  };
- const finish=()=>{if(!dir)return;assert.ok(records.length);writeFileSync(resolve(dir,'appendix-'+device+'.json'),JSON.stringify({syntheticOnly:true,appHash:createHash('sha256').update(readFileSync(resolve(site,'index.html'))).digest('hex'),records},null,2)+'\n');};
+ const finish=()=>{if(!dir)return;assert.ok(records.length);writeFileSync(resolve(dir,'appendix-'+device+'.json'),JSON.stringify({syntheticOnly:true,platform:process.env.SOP_ANDROID==='1'?'Android Chromium':process.env.SOP_MOBILE==='1'?'iPhone WebKit':'desktop Chromium',appHash:createHash('sha256').update(readFileSync(resolve(site,'index.html'))).digest('hex'),records},null,2)+'\n');};
  return {capture,group,finish};
 }

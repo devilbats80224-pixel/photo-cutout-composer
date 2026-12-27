@@ -72,6 +72,7 @@ jobs:
       - name: Actual Android mobile Chromium interaction and responsive regression
         env:
           SOP_ANDROID: '1'
+          SOP_APPENDIX_CAPTURE_DIR: ${{ github.event_name == 'pull_request' && github.head_ref == 'sop/coherent-workflow-appendix' && hashFiles('site/sop/assets/appendix-mobile-*.png') == '' && format('{0}/appendix-android', runner.temp) || '' }}
         run: |
           set -o pipefail
           node checks/browser.mjs 2>&1 | tee "$RUNNER_TEMP/android.log" || {
@@ -88,6 +89,14 @@ jobs:
           path: ${{ runner.temp }}/synthetic-sop/*.png
           if-no-files-found: error
           retention-days: 1
+      - name: Actual synthetic Android phone appendix control crops
+        if: github.event_name == 'pull_request' && github.head_ref == 'sop/coherent-workflow-appendix' && hashFiles('site/sop/assets/appendix-mobile-*.png') == ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: synthetic-appendix-android
+          path: ${{ runner.temp }}/appendix-android
+          if-no-files-found: error
+          retention-days: 7
       - name: Actual synthetic desktop appendix control crops
         if: github.event_name == 'pull_request' && github.head_ref == 'sop/coherent-workflow-appendix' && hashFiles('site/sop/assets/appendix-desktop-*.png') == ''
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

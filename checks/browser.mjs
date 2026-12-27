@@ -20,7 +20,7 @@ const ios=process.env.SOP_MOBILE==='1';
 assert.ok(!(android&&ios));
 const mobile=android||ios;
 const device=android?'android':ios?'ios':'desktop';
-const mobileOpts=android?{...devices['Pixel 7']}:ios?{...devices['iPhone 13']}:{ };
+const mobileOpts=android?{...devices['Pixel 7'],...(process.env.SOP_APPENDIX_CAPTURE_DIR?{viewport:{width:390,height:844}}:{})}:ios?{...devices['iPhone 13']}:{ };
 let browser;
 async function shot(page,name){if(capture){mkdirSync(capture,{recursive:true});await page.screenshot({path:resolve(capture,(mobile?'mobile-':'')+name),scale:mobile?'css':'device'});}}
 async function synthetic(page,kind){
