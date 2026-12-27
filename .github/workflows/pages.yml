@@ -1,0 +1,86 @@
+name: Standalone app CI and Pages
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  validate:
+    name: Standalone source and browser regression
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Source regression and deployable files
+        run: |
+          set -o pipefail
+          node --test checks/source.test.mjs 2>&1 | tee "$RUNNER_TEMP/source.log" || {
+            printf '### Source regression failed\nExpected: checked standalone bundles, protected data, local storage compatibility.\nActual / first failed assertion:\n```\n' >> "$GITHUB_STEP_SUMMARY"
+            head -100 "$RUNNER_TEMP/source.log" >> "$GITHUB_STEP_SUMMARY"
+            printf '```\n' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          }
+      - name: Install exact browser-test dependency
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Install exact Chromium without unrelated OS upgrades
+        run: |
+          npx playwright install chromium
+          # The next mandatory browser test launches the exact browser and fails if runtime libraries are missing.
+          if ! fc-list :lang=zh-tw | grep . >/dev/null; then
+            printf '### Browser font prerequisite missing\nExpected: installed Traditional Chinese display font for actual synthetic SOP captures.\nActual: runner has no zh-tw font.\n' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+      - name: Actual hosted and single-file browser regression
+        id: browser
+        env:
+          CAPTURE_REQUESTED: ${{ github.event_name == 'pull_request' && github.head_ref == 'migration/synthetic-sop-capture' }}
+        run: |
+          set -o pipefail
+          if [ "$CAPTURE_REQUESTED" = true ] && [ ! -d site/sop/assets ]; then
+            export SOP_CAPTURE_DIR="$RUNNER_TEMP/synthetic-sop"
+            echo "capture=true" >> "$GITHUB_OUTPUT"
+          fi
+          node checks/browser.mjs 2>&1 | tee "$RUNNER_TEMP/browser.log" || {
+            printf '### Browser regression failed\nExpected: real isolated synthetic UI, existing storage and offline single-file route.\nActual / first failed assertion:\n```\n' >> "$GITHUB_STEP_SUMMARY"
+            head -100 "$RUNNER_TEMP/browser.log" >> "$GITHUB_STEP_SUMMARY"
+            printf '```\n' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          }
+      - name: Upload opt-in synthetic SOP captures
+        if: steps.browser.outputs.capture == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: synthetic-sop-captures
+          path: ${{ runner.temp }}/synthetic-sop/*.png
+          if-no-files-found: error
+          retention-days: 1
+  deploy:
+    name: Publish verified Pages artifact
+    needs: validate
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
+        with:
+          path: site
+      - uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e
+        id: deployment

@@ -1,0 +1,71 @@
+import assert from 'node:assert/strict';
+import { createServer } from 'node:http';
+import { readFileSync, mkdirSync } from 'node:fs';
+import { fileURLToPath,pathToFileURL } from 'node:url';
+import { resolve } from 'node:path';
+import { chromium } from 'playwright';
+const site=fileURLToPath(new URL('../site/',import.meta.url));
+const html=readFileSync(resolve(site,'index.html'));
+const server=createServer((req,res)=>{if(req.url==='/'||req.url==='/index.html'){res.setHeader('content-type','text/html; charset=utf-8');res.end(html);}else{res.writeHead(404);res.end();}});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const base='http://127.0.0.1:'+server.address().port;
+const egress=[],browserErrors=[];
+const capture=process.env.SOP_CAPTURE_DIR;
+let browser;
+async function shot(page,name){if(capture){mkdirSync(capture,{recursive:true});await page.screenshot({path:resolve(capture,name)});}}
+async function synthetic(page,kind){
+ const data=await page.evaluate(kind=>{
+  const c=document.createElement('canvas');c.width=kind==='bg'?320:160;c.height=kind==='bg'?210:140;
+  const x=c.getContext('2d');
+  x.fillStyle=kind==='bg'?'#d8eaf1':'#ffffff';x.fillRect(0,0,c.width,c.height);
+  if(kind==='bg'){x.fillStyle='#a8c6d6';x.fillRect(0,150,c.width,60);}
+  else {x.fillStyle='#d96635';x.beginPath();x.ellipse(80,70,34,43,0,0,Math.PI*2);x.fill();x.fillStyle='#f9d48c';x.fillRect(65,43,30,10);}
+  return c.toDataURL('image/png').split(',')[1];
+ },kind);
+ return {name:kind+'-synthetic.png',mimeType:'image/png',buffer:Buffer.from(data,'base64')};
+}
+async function readDownload(download){const stream=await download.createReadStream();const a=[];for await(const b of stream)a.push(b);return Buffer.concat(a);}
+try{
+ browser=await chromium.launch({headless:true});
+ const context=await browser.newContext({viewport:{width:1500,height:1050},acceptDownloads:true});
+ await context.route('**/*',async route=>{
+  const u=route.request().url();
+  if(u.startsWith(base+'/')||u.startsWith('blob:')||u.startsWith('data:')||u.startsWith('file:'))await route.continue();
+  else{egress.push('unexpected external request');await route.abort();}
+ });
+ const page=await context.newPage();page.on('pageerror',()=>browserErrors.push('pageerror'));
+ await page.goto(base+'/');
+ await page.locator('#bgInput').setInputFiles(await synthetic(page,'bg'));
+ await page.locator('#fgInput').setInputFiles(await synthetic(page,'fg'));
+ await page.waitForFunction(()=>document.querySelector('#bgMeta').textContent.includes('bg-synthetic.png')&&document.querySelector('#fgMeta').textContent.includes('fg-synthetic.png'));
+ await shot(page,'01-import.png');
+ await page.locator('[data-mask-mode="sample"]').click();
+ const source=page.locator('#sourceCanvas');await source.scrollIntoViewIfNeeded();let box=await source.boundingBox();assert.ok(box&&box.width>0&&box.height>0);
+ await source.click({position:{x:Math.round(box.width*.08),y:Math.round(box.height*.82)}});
+ await page.locator('#sampleText').getByText(/#ffffff/i).waitFor({timeout:10000});
+ await page.locator('#compositeCanvas').scrollIntoViewIfNeeded();
+ await shot(page,'02-cutout.png');
+ // Exercise actual embedded WASM/model on synthetic object, no mock network/model or success status.
+ await page.locator('[data-mask-mode="ai"]').click();
+ await source.scrollIntoViewIfNeeded();box=await source.boundingBox();
+ await source.click({position:{x:Math.round(box.width*.50),y:Math.round(box.height*.50)}});
+ await page.waitForFunction(()=>document.getElementById('aiStatus').textContent.includes('本機 AI 上次分割耗時'),{},{timeout:90000});
+ await shot(page,'03-local-ai.png');
+ await page.locator('#btnAutoBlend').click();
+ const pngPromise=page.waitForEvent('download');await page.locator('#btnExportPng').click();
+ const png=await readDownload(await pngPromise);
+ assert.equal(png.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+ assert.equal(png.readUInt32BE(16),320);assert.equal(png.readUInt32BE(20),210);
+ const jpgPromise=page.waitForEvent('download');await page.locator('#btnExportJpg').click();
+ const jpg=await readDownload(await jpgPromise);assert.equal(jpg.subarray(0,2).toString('hex'),'ffd8');
+ await shot(page,'04-export.png');
+ assert.deepEqual(egress,[]);assert.deepEqual(browserErrors,[]);
+ await context.close();
+ const offline=await browser.newContext({offline:true,viewport:{width:950,height:800}});
+ const standalone=await offline.newPage();await standalone.goto(pathToFileURL(resolve(site,'index.html')).href);
+ await standalone.locator('#fgInput').waitFor({state:'visible'});
+ await standalone.locator('#fgInput').setInputFiles(await synthetic(standalone,'fg'));
+ await standalone.waitForFunction(()=>document.getElementById('fgMeta').textContent.includes('fg-synthetic.png'));
+ await offline.close();
+ console.log('Actual synthetic photo import, sample cutout, embedded local AI, PNG/JPG export and offline single file PASS');
+}finally{await browser?.close();await new Promise(r=>server.close(r));}
