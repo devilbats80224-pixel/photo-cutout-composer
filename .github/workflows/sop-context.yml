@@ -41,7 +41,13 @@ jobs:
       - name: Actual isolated desktop state captures
         env:
           SOP_CONTEXT_CAPTURE_DIR: ${{ runner.temp }}/context
-        run: node checks/context-only.mjs
+          SOP_GUIDE_CAPTURE_DIR: ${{ runner.temp }}/context
+        run: |
+          if test -f site/sop/assets/context-desktop.json && test -f site/sop/assets/context-mobile.json; then
+            node checks/context-guide-only.mjs
+          else
+            node checks/context-only.mjs
+          fi
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: context-desktop
@@ -85,7 +91,13 @@ jobs:
         env:
           SOP_ANDROID: '1'
           SOP_CONTEXT_CAPTURE_DIR: ${{ runner.temp }}/context
-        run: node checks/context-only.mjs
+          SOP_GUIDE_CAPTURE_DIR: ${{ runner.temp }}/context
+        run: |
+          if test -f site/sop/assets/context-desktop.json && test -f site/sop/assets/context-mobile.json; then
+            node checks/context-guide-only.mjs
+          else
+            node checks/context-only.mjs
+          fi
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: context-mobile

@@ -16,13 +16,13 @@ export function verifyGuideSource(html,site,expectedSteps,expectedFigures){
    assert.ok(c, 'exact crop metadata for '+id);
    const [x,y,w,h]=numbers(c[1],4),[sw,sh]=numbers(c[2],2);
    assert.ok(x>=0&&y>=0&&w>0&&h>0&&x+w<=sw&&y+h<=sh);
-   assert.ok(device==='desktop'?w<=550:w<=390,'phone-readable crop '+id);
+   assert.deepEqual([x,y,w,h],[0,0,sw,sh],'full actual operation state '+id);
    const src=figure.match(/<img src="assets\/([a-z0-9-]+\.png)"/);
    assert.ok(src);const p=readFileSync(new URL('sop/assets/'+src[1],site));
    assert.equal(p.readUInt32BE(16),sw);assert.equal(p.readUInt32BE(20),sh);
    const marks=[...figure.matchAll(/class="red-box" data-control="([^"]+)" data-rect="([^"]+)"/g)];
    assert.equal(marks.length,(figure.match(/class="red-box"/g)||[]).length,'every rectangle must name exact control '+id);
-   assert.ok(marks.length>=1&&marks.length<=6,'one rectangle per named control '+id);
+   assert.ok(marks.length>=1&&marks.length<=12,'one rectangle per named control '+id);
    const labels=new Set();
    for(const [,label,rect] of marks){
     assert.ok(label.trim()&&!labels.has(label));labels.add(label);
@@ -33,8 +33,9 @@ export function verifyGuideSource(html,site,expectedSteps,expectedFigures){
   }
  }
  assert.equal(ids.size,expectedFigures);
+ assert.ok(!/查看完整原始截圖|class="full-original"/.test(html));
  assert.ok(html.includes('<link rel="stylesheet" href="guide.css">'));assert.ok(!/\bstyle=|<style/i.test(html),'guide must work with inline CSS blocked');
- const css=readFileSync(new URL('sop/guide.css',site),'utf8');assert.ok(css.includes('border:5px solid #f00020'));
+ const css=readFileSync(new URL('sop/guide.css',site),'utf8');assert.ok(css.includes('outline:4px solid #f00020'));
  for(const id of ids)assert.ok(css.includes('[data-figure="'+id+'"] .capture{'));
  return {figures:ids.size,boxes};
 }
