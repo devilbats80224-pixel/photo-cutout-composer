@@ -21,4 +21,4 @@
 
 手機相容性驗收：實際 Playwright iPhone WebKit 與 Android Pixel Chromium 模擬裝置，沿用完整操作測試，另外在 320、375、390、430px 直向及 844×390 橫向實際操作，確認頁面、對話框、圖片或表格內部捲動；清楚區分裝置模擬與實體手機。
 
-Mobile Safari compatibility is checked with Playwright 1.58.2 WebKit and the iPhone 13 emulated viewport on the hosted Ubuntu 24.04 runner; this is not a physical iPhone or native iOS Safari run. The existing real embedded AI, local-file/offline, responsive and strict-CSP guide assertions run unchanged.
+手機 Safari 相容性維持 Playwright 1.58.2 WebKit、macOS ARM 與 iPhone 13 模擬視窗，並非實體 iPhone。已實測 Ubuntu 24.04／Linux WebKit 於原內嵌 AI 執行階段回報 graphics failure（run 52103692613）；原模型使用 CPU 推論但仍需要 WebGL 影像處理，故該環境不取代原 ARM 必要測試。完整實際 AI、離線單檔、相容性與 CSP 圖文測試均保留。
