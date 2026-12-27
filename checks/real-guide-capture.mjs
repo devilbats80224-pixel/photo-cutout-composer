@@ -30,7 +30,7 @@ await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.
 const mobile=process.env.SOP_ANDROID==='1',egress=[],errors=[];let browser;
 try{
  browser=await chromium.launch({headless:true});
- const context=await browser.newContext(mobile?{...devices['Pixel 7'],viewport:{width:390,height:844},acceptDownloads:true}:{viewport:{width:1500,height:1050},acceptDownloads:true});
+ const context=await browser.newContext(mobile?{...devices['Pixel 7'],viewport:{width:390,height:844},acceptDownloads:true}:{viewport:{width:1280,height:1200},acceptDownloads:true});
  await context.route('**/*',async route=>{const u=route.request().url();if(u.startsWith(base+'/')||u.startsWith('blob:')||u.startsWith('data:'))await route.continue();else{egress.push('unexpected');await route.abort();}});
  const page=await context.newPage();page.on('pageerror',()=>errors.push('pageerror'));await page.goto(base+'/');
  const capture=contextualCapture(page,site,mobile?'mobile':'desktop',provenance);
