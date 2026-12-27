@@ -7,7 +7,7 @@ export function verifyContextSource(html,site,expected){
  const figures=[...html.matchAll(/<figure class="shot-panel"[^>]*>([\s\S]*?)<\/figure>/g)];let count=0;
  for(const device of ['desktop','mobile']){
   const manifest=JSON.parse(readFileSync(new URL('sop/assets/context-'+device+'.json',site),'utf8'));
-  assert.equal(manifest.syntheticOnly,true);assert.equal(manifest.appHash,hash(readFileSync(new URL('index.html',site))));
+  assert.ok(!Object.hasOwn(manifest,'syntheticOnly'));assert.deepEqual(manifest.realSource,JSON.parse(readFileSync(new URL('sop/assets/real-photo-guide-receipt.json',site),'utf8')).source);assert.equal(manifest.appHash,hash(readFileSync(new URL('index.html',site))));
   const controls=[],names=new Set();
   for(const e of manifest.records){
    assert.ok(e.filename.startsWith('context-'+device+'-')&&!names.has(e.filename));names.add(e.filename);

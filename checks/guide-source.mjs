@@ -54,7 +54,7 @@ export function verifyGuideWorkflow(html){
  const plan=[
   ['載入背景與前景照片',['背景照片選擇','前景照片選擇']],
   ['前景去背與修邊',['點背景去背','擦除','還原']],
-  ['調整主體位置與比例',['合成主體與控制點']],
+  ['調整主體位置與比例',['合成預覽畫布']],
   ['讓主體自然融入背景',['邊緣羽化','色溫','陰影濃度']],
   ['核對合成預覽並匯出',['回到全圖','匯出 PNG','匯出 JPG']]
  ];
@@ -68,6 +68,6 @@ export function verifyGuideWorkflow(html){
  }
  assert.equal((split[1].match(/<h3>步驟 /g)||[]).length,0,'optional controls are not mandatory numbered steps');
  assert.ok(split[1].includes('AI 主體點選')&&split[1].includes('AI 塗抹/畫線'),'alternate AI method remains documented');
- assert.ok(html.includes('實際操作截圖使用合成圖形，沒有使用私人照片。'),'screenshot source disclosed once');
+ assert.ok(html.includes('使用現行氣體偵測器型錄的 GX-2012 及 SP-220 原始照片'),'screenshot source disclosed once');
  return true;
 }
