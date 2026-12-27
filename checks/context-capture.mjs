@@ -4,7 +4,7 @@ import {resolve} from 'node:path';
 import {createHash} from 'node:crypto';
 // Each photo shows one genuinely visible application state. Related marks share
 // the frame when visible together; an actual scroll creates a separate section.
-export function contextualCapture(page,site,device){
+export function contextualCapture(page,site,device,realSource=null){
  const dir=process.env.SOP_CONTEXT_CAPTURE_DIR,records=[];
  const group=async(name,targets)=>{
   if(!dir)return;
@@ -37,6 +37,6 @@ export function contextualCapture(page,site,device){
    records.push({filename,state:name,width,height,marks,sha256:createHash('sha256').update(bytes).digest('hex')});
   }
  };
- const finish=()=>{if(!dir)return;assert.ok(records.length);writeFileSync(resolve(dir,'context-'+device+'.json'),JSON.stringify({syntheticOnly:true,platform:process.env.SOP_ANDROID==='1'?'Android Chromium':process.env.SOP_MOBILE==='1'?'iPhone WebKit':'desktop Chromium',appHash:createHash('sha256').update(readFileSync(resolve(site,'index.html'))).digest('hex'),records},null,2)+'\n');};
+ const finish=()=>{if(!dir)return;assert.ok(records.length);writeFileSync(resolve(dir,'context-'+device+'.json'),JSON.stringify({...(realSource?{realSource}:{syntheticOnly:true}),platform:process.env.SOP_ANDROID==='1'?'Android Chromium':process.env.SOP_MOBILE==='1'?'iPhone WebKit':'desktop Chromium',appHash:createHash('sha256').update(readFileSync(resolve(site,'index.html'))).digest('hex'),records},null,2)+'\n');};
  return {group,finish};
 }
