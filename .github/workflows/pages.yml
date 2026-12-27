@@ -69,9 +69,49 @@ jobs:
           path: ${{ runner.temp }}/synthetic-sop/*.png
           if-no-files-found: error
           retention-days: 1
+  mobile:
+    name: iPhone WebKit actual app regression
+    runs-on: macos-15
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Install exact browser-test dependency
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Install exact WebKit on hosted macOS
+        run: npx playwright install webkit
+      - name: Actual iPhone 13 viewport WebKit regression
+        id: mobile-test
+        env:
+          SOP_MOBILE: '1'
+          CAPTURE_REQUESTED: ${{ github.event_name == 'pull_request' && (contains(github.event.pull_request.labels.*.name, 'mobile-sop-capture') || github.head_ref == 'sop/desktop-mobile-annotations') }}
+        run: |
+          set -o pipefail
+          if [ "$CAPTURE_REQUESTED" = true ] && ! compgen -G "site/sop/assets/mobile-*.png" >/dev/null; then
+            export SOP_CAPTURE_DIR="$RUNNER_TEMP/mobile-sop"
+            echo "capture=true" >> "$GITHUB_OUTPUT"
+          fi
+          node checks/browser.mjs 2>&1 | tee "$RUNNER_TEMP/mobile.log" || {
+            printf '### Mobile browser regression failed\nExpected: actual iPhone viewport WebKit app and self-contained offline path.\nActual / first failed assertion:\n```\n' >> "$GITHUB_STEP_SUMMARY"
+            head -100 "$RUNNER_TEMP/mobile.log" >> "$GITHUB_STEP_SUMMARY"
+            printf '```\n' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          }
+      - name: Upload opt-in actual mobile synthetic captures
+        if: steps.mobile-test.outputs.capture == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: synthetic-mobile-sop-captures
+          path: ${{ runner.temp }}/mobile-sop/*.png
+          if-no-files-found: error
+          retention-days: 1
   deploy:
     name: Publish verified Pages artifact
-    needs: validate
+    needs: [validate, mobile]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
