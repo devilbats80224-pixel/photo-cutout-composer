@@ -13,4 +13,4 @@
 | vision_wasm_nosimd_internal.wasm | 10647962 | 924274fcd5ac8985f6570a8573e7971b7bd2d580ba1b8f3beb0ba8f95db6347c |
 | magic_touch.tflite | 6227884 | e24338a717c1b7ad8d159666677ef400babb7f33b8ad60c4d96db4ecf694cd25 |
 
-在裝置本機做合成編輯，僅使用自己有權處理的圖片；不作身分辨識、監控或安全判斷。預定 GitHub Pages，必須在 PR 最新 CI 實測綠燈與發布驗收後才指向新入口。原入口保留。SOP 位於 site/sop/，實際合成截圖待補。
+在裝置本機做合成編輯，僅使用自己有權處理的圖片；不作身分辨識、監控或安全判斷。預定 GitHub Pages，必須在 PR 最新 CI 實測綠燈與發布驗收後才指向新入口。原入口保留。SOP 位於 site/sop/，圖示為實際合成介面；GitHub Actions run 52092262333 head 148983f372183de33bd893307b0d9a74c67e1125 artifact 17968493311（ZIP SHA256 188fde26c8bae253aa7c57730cf95c7ef2832d3d21d6b0e67d9158685f4c8be0）。原始下載與匯出測試均為合成資料。

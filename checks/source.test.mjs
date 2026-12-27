@@ -27,3 +27,16 @@ test('one self-contained HTML, exact pinned local MediaPipe model and runtime',(
  for(const m of scripts)assert.doesNotThrow(()=>new vm.Script(m[2]));
  for(const id of ['bgInput','fgInput','sourceCanvas','compositeCanvas','btnExportPng','btnExportJpg'])assert.ok(html.includes('id="'+id+'"'));
 });
+
+test('illustrated SOP holds exact actual synthetic browser figures',()=>{
+ const base=new URL('../site/',import.meta.url);
+ const names=Object.entries({"01-import.png": "371a9d2344cad35346219bb3e87a8ca7507897e329c7c02187690c883522fe16", "02-cutout.png": "05759ec047fc963eee3112e3e5cb933d5682fadb5494d881b9d24c8875cb4e4c", "03-local-ai.png": "236a22f7fc00088cc6b3c5917db0c611a0e077b4d7962fec8f08420b41a260b6", "04-export.png": "e771bdc56d0773fd620c4c3c27ad12f057966322e2f268ed462499ff05ed29ae"});
+ assert.equal(names.length,4);
+ for(const [name,sha] of names){
+  const bytes=readFileSync(new URL('sop/assets/'+name,base));
+  assert.equal(bytes.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+  assert.equal(bytes.readUInt32BE(16),1500);assert.equal(bytes.readUInt32BE(20),1050);
+  assert.equal(createHash('sha256').update(bytes).digest('hex'),sha);
+  assert.ok(readFileSync(new URL('sop/index.html',base),'utf8').includes('src="assets/'+name+'"'));
+ }
+});
