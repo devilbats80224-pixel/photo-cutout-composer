@@ -20,3 +20,5 @@
 圖文 SOP：原始桌面與手機合成實測 PNG 不變；以實際截圖像素範圍裁切並以 5px 紅框標註各自操作項目。電腦操作／手機操作直接顯示，手機 375、390、430px 寬度以實際 WebKit 驗證裁切、紅框位置、厚度、可讀尺寸和整頁無橫向溢出；完整原圖可另開。
 
 手機相容性驗收：實際 Playwright iPhone WebKit 與 Android Pixel Chromium 模擬裝置，沿用完整操作測試，另外在 320、375、390、430px 直向及 844×390 橫向實際操作，確認頁面、對話框、圖片或表格內部捲動；清楚區分裝置模擬與實體手機。
+
+Mobile Safari compatibility is checked with Playwright 1.58.2 WebKit and the iPhone 13 emulated viewport on the hosted Ubuntu 24.04 runner; this is not a physical iPhone or native iOS Safari run. The existing real embedded AI, local-file/offline, responsive and strict-CSP guide assertions run unchanged.
