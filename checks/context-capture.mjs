@@ -10,7 +10,7 @@ export function contextualCapture(page,site,device){
   if(!dir)return;
   assert.match(name,/^[a-z0-9-]+$/);const pending=[...targets];
   while(pending.length){
-   const [first,locator]=pending[0];await locator.waitFor({state:'visible'});await locator.scrollIntoViewIfNeeded();
+   const [first,locator]=pending[0];await locator.waitFor({state:'visible'});await locator.evaluate(e=>e.scrollIntoView({block:'center',inline:'nearest'}));
    await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
    const marks=[];
    for(const [control,target] of [...pending]){
