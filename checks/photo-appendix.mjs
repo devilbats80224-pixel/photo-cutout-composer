@@ -1,7 +1,12 @@
 import assert from 'node:assert/strict';
+import {contextualCapture} from './context-capture.mjs';
 import {appendixCapture} from './appendix-capture.mjs';
 export async function verifyPhotoAppendix(page,site,mobile,synthetic){
- const {capture,group,finish}=appendixCapture(page,site,mobile?'mobile':'desktop');
+ const context=contextualCapture(page,site,mobile?'mobile':'desktop');
+ const old=appendixCapture(page,site,mobile?'mobile':'desktop');
+ const capture=async(name,control,locator)=>{await context.group(name,[[control,locator]]);await old.capture(name,control,locator);};
+ const group=async(name,items)=>{await context.group(name,items);await old.group(name,items);};
+ const finish=()=>{context.finish();old.finish();};
  const loc=id=>page.locator('#'+id);
  const button=(id,name)=>[name,loc(id)];
  const slider=(id,name)=>[name,loc(id).locator('..')];
