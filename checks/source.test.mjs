@@ -1,3 +1,4 @@
+import {fabhubPriorHtml} from "./fabhub-provenance.mjs";
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {verifyContextSource} from './context-source.mjs';
@@ -89,3 +90,7 @@ test('main SOP is the actual complete photo workflow with paired operation frame
  assert.throws(()=>verifyGuideWorkflow(sop.replace('明暗差','明暗')));
  assert.throws(()=>verifyGuideWorkflow(sop.replace('只改變預覽視角','更改輸出尺寸')));
 });
+
+
+// FabHub: app identity and exact icon assets; preserve existing source-only guide provenance.
+test("FabHub home screen icons match portal, and app payload stays byte-identical",async()=>{const F=await import("node:fs/promises"),A=await import("node:assert/strict"),C=await import("node:crypto");const sha=x=>C.createHash("sha256").update(x).digest("hex"),root="site/";const entries={"index.html":"ecf07f03291d744946bb5928d42f46beb5052109e20d8024341e64c54ef5ba72"},spec={"180":{"path":"fabhub-icon-180.png","sha":"1003b269b0f4e386f1994c45a80e55832f678c4ef2c600c9e0216aea9a1f7de2","purpose":"any"},"192":{"path":"fabhub-icon-192.png","sha":"48e533df6942a5a60a3881c7e1a6937712ffd2ad304ee464d1ab8ed6792c6db7","purpose":"any"},"512":{"path":"fabhub-icon-512.png","sha":"b7b3d5f5f8399e68d43426ad3bba57dc45dd318e3213d73de75e8cdc905ff75e","purpose":"any maskable"}},expectedIdentity={"name":"照片去背合成助手","short_name":"照片去背","start_url":"./","scope":"./","display":"browser"};const manifest=JSON.parse(await F.readFile(root+"manifest.webmanifest","utf8"));const {icons,...identity}=manifest;A.deepEqual(identity,expectedIdentity);A.deepEqual(icons,[...["192","512"].map(s=>({src:"./"+spec[s].path,sizes:s+"x"+s,type:"image/png",purpose:spec[s].purpose}))]);for(const [size,item] of Object.entries(spec)){const b=await F.readFile(root+item.path);A.equal(sha(b),item.sha);A.equal(b.readUInt32BE(16),Number(size));A.equal(b.readUInt32BE(20),Number(size));}for(const [entry,digest] of Object.entries(entries)){const html=await F.readFile(root+entry,"utf8");A.equal(sha(fabhubPriorHtml(html,entry)),digest);A.equal((html.match(/rel="apple-touch-icon" sizes="180x180" href="\.\/fabhub-icon-180\.png"/g)||[]).length,1);A.equal((html.match(/rel="icon" type="image\/png" sizes="192x192" href="\.\/fabhub-icon-192\.png"/g)||[]).length,1);A.match(html,/rel=["']manifest["']/i);}});

@@ -1,10 +1,11 @@
+import {fabhubPriorHtml} from "./fabhub-provenance.mjs";
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const expanded=(rect,w,h)=>{const [x,y,rw,rh]=rect,l=Math.max(0,x-2),t=Math.max(0,y-2),r=Math.min(w,x+rw+2),b=Math.min(h,y+rh+2);return [l,t,r-l,b-t];};
 export function verifyAppendixSource(html,site,expected){
- const appHash=hash(readFileSync(new URL('index.html',site)));let figures=0;
+ const appHash=hash(fabhubPriorHtml(readFileSync(new URL('index.html',site)),'index.html'));let figures=0;
  for(const device of ['desktop','mobile']){
   const json=JSON.parse(readFileSync(new URL('sop/assets/appendix-'+device+'.json',site),'utf8'));
   assert.equal(json.syntheticOnly,true);assert.equal(json.appHash,appHash);
