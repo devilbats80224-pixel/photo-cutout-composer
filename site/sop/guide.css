@@ -304,3 +304,17 @@
 .context-leader-desktop-09-02-3{left:73.16406250%;top:78.33333333%;width:1.17187500%;transform:rotate(-90.0000deg)}
 .context-leader-desktop-10-01-1{left:10.70312500%;top:53.58333333%;width:1.79687500%;transform:rotate(-90.0000deg)}
 .context-leader-desktop-11-01-2{left:6.52343750%;top:47.16666667%;width:1.17187500%;transform:rotate(-90.0000deg)}
+
+.native-picker-shot{margin:1rem 0;break-inside:avoid}.native-picker-capture{position:relative;container-type:inline-size;width:100%;overflow:hidden}.native-picker-capture img{width:100%;height:auto;display:block}.native-picker-box{position:absolute;box-sizing:border-box;border:.14cqw solid #ed0020;pointer-events:none}.native-picker-label{position:absolute;padding:.08cqw .20cqw;line-height:1.05;color:#b00000;background:#fff;border:.05cqw solid #b00000;font-weight:700;white-space:nowrap;pointer-events:none}
+.native-bginput-native-1-box{left:20.55555556%;top:6.80000000%;width:62.77777778%;height:3.40000000%}
+.native-bginput-native-1-label{left:41.66666667%;top:10.40000000%;font-size:1.11111111cqw}
+.native-bginput-native-2-box{left:77.43055556%;top:84.40000000%;width:5.90277778%;height:3.40000000%}
+.native-bginput-native-2-label{left:76.73611111%;top:88.40000000%;font-size:1.11111111cqw}
+.native-bginput-result-1-box{left:2.89062500%;top:36.89832642%;width:29.84375000%;height:5.33175355%}
+.native-bginput-result-1-label{left:14.06250000%;top:33.41232227%;font-size:1.25000000cqw}
+.native-fginput-native-1-box{left:20.55555556%;top:6.80000000%;width:62.77777778%;height:3.40000000%}
+.native-fginput-native-1-label{left:41.66666667%;top:10.40000000%;font-size:1.11111111cqw}
+.native-fginput-native-2-box{left:77.43055556%;top:84.40000000%;width:5.90277778%;height:3.40000000%}
+.native-fginput-native-2-label{left:76.73611111%;top:88.40000000%;font-size:1.11111111cqw}
+.native-fginput-result-1-box{left:2.89062500%;top:47.32486671%;width:29.84375000%;height:5.33175355%}
+.native-fginput-result-1-label{left:14.06250000%;top:43.72037915%;font-size:1.25000000cqw}

@@ -52,7 +52,7 @@ test('published guide uses only current public catalogue original photos and act
   for(const e of m.records)files.push(e.filename);
  }
  assert.equal(new Set(files).size,35);
- assert.deepEqual(readdirSync(new URL('sop/assets/',root)).filter(n=>n.endsWith('.png')).sort(),files.sort(),'old synthetic guide images cannot be published');
+ assert.deepEqual(readdirSync(new URL('sop/assets/',root)).filter(n=>n.endsWith('.png')).sort(),[...files,...["actual-picker-bginput-native.png", "actual-picker-bginput-result.png", "actual-picker-fginput-native.png", "actual-picker-fginput-result.png"]].sort(),'old synthetic guide images cannot be published');
  assert.doesNotMatch(read('sop/index.html'),/synthetic|TEST|DEMO|合成圖形/i);
 });
 
@@ -113,5 +113,19 @@ test('each screenshot has its own numbered red instruction at each exact control
    const gap=Math.max(0,x-a-c,a-x-w)+Math.max(0,y-b-d,b-y-h);
    if(gap>9){const cl=labels[i][1].replace('context-callout','context-leader');assert.ok(figure.includes(cl)&&css.includes('.'+cl+'{'),record.filename+' label not directly connected to control');}
   }
+ }
+});
+
+test('real native dialog and selected-file result each have pinned screenshots and directly adjacent red labels',()=>{
+ const guide=read('sop/index.html'),css=read('sop/guide.css'),receipt=JSON.parse(read('sop/assets/native-picker-receipt.json'));
+ assert.equal(receipt.actualNativeChooser,true);assert.equal(receipt.productionWrites,false);assert.equal(receipt.privateFilesRead,false);
+ assert.equal(receipt.publicPresentation.length,4);
+ for(const q of receipt.publicPresentation){
+  const bytes=readFileSync(new URL('sop/assets/'+q.name,root));assert.equal(createHash('sha256').update(bytes).digest('hex'),q.sha256);
+  assert.deepEqual([bytes.readUInt32BE(16),bytes.readUInt32BE(20)],q.dimensions);
+  const figure=[...guide.matchAll(/<figure class="native-picker-shot">[\s\S]*?<\/figure>/g)].map(x=>x[0]).find(x=>x.includes('assets/'+q.name));assert.ok(figure,q.name);
+  assert.equal((figure.match(/class="native-picker-label /g)||[]).length,q.labels.length);
+  for(const [i,l] of q.labels.entries()){assert.ok(figure.includes(l.text));const [x,y,w,h]=l.rect,[a,b]=l.position;assert.ok(x>=0&&y>=0&&x+w<=q.dimensions[0]+1&&y+h<=q.dimensions[1]+1);assert.ok(Math.max(0,x-a,a-x-w)+Math.max(0,y-b,b-y-h)<80,q.name+' detached label');}
+  assert.match(figure,/<p class="context-action-note">[^<]+<\/p>/);
  }
 });
