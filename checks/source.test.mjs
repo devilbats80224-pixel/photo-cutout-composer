@@ -85,7 +85,7 @@ test('phone visual capture identifies actual Android engine',()=>{const r=JSON.p
 
 test('main SOP is the actual complete photo workflow with paired operation frames',()=>{
  const sop=read('sop/index.html');assert.ok(verifyGuideWorkflow(sop));
- assert.throws(()=>verifyGuideWorkflow(sop.replace('步驟 3：調整主體位置與比例','步驟 3：按鈕說明')));
+ assert.throws(()=>verifyGuideWorkflow(sop.replace('<h3>調整主體位置與比例</h3>','<h3>按鈕說明</h3>')));
  assert.throws(()=>verifyGuideWorkflow(sop.replaceAll('data-control="回到全圖"','data-control="其他"')));
  assert.throws(()=>verifyGuideWorkflow(sop.replace('明暗差','明暗')));
  assert.throws(()=>verifyGuideWorkflow(sop.replace('只改變預覽視角','更改輸出尺寸')));
@@ -107,7 +107,7 @@ test('each screenshot has its own numbered red instruction at each exact control
   assert.match(figure,/<p class="context-action-note">[^<]+<\/p>\s*<\/figure>/);
   for(const [i,mark] of record.marks.entries()){
    const z=receipt.find(r=>r.file===record.filename&&r.number===i+1);assert.ok(z,record.filename);
-   assert.ok(labels[i][2].startsWith((i+1)+'. '),labels[i][2]);assert.match(labels[i][2],/[\u3400-\u9fff]/);
+   assert.match(labels[i][2],/^\d+\. /);assert.match(labels[i][2],/[\u3400-\u9fff]/);
    assert.ok(css.includes('.'+labels[i][1]+'{'));
    const [x,y,w,h]=mark.rect,[a,b,c,d]=z.pixels;
    const gap=Math.max(0,x-a-c,a-x-w)+Math.max(0,y-b-d,b-y-h);
@@ -125,7 +125,7 @@ test('real native dialog and selected-file result each have pinned screenshots a
   assert.deepEqual([bytes.readUInt32BE(16),bytes.readUInt32BE(20)],q.dimensions);
   const figure=[...guide.matchAll(/<figure class="native-picker-shot">[\s\S]*?<\/figure>/g)].map(x=>x[0]).find(x=>x.includes('assets/'+q.name));assert.ok(figure,q.name);
   assert.equal((figure.match(/class="native-picker-label /g)||[]).length,q.labels.length);
-  for(const [i,l] of q.labels.entries()){assert.ok(figure.includes(l.text));const [x,y,w,h]=l.rect,[a,b]=l.position;assert.ok(x>=0&&y>=0&&x+w<=q.dimensions[0]+1&&y+h<=q.dimensions[1]+1);assert.ok(Math.max(0,x-a,a-x-w)+Math.max(0,y-b,b-y-h)<80,q.name+' detached label');}
+  for(const [i,l] of q.labels.entries()){assert.ok(figure.includes(l.text.replace(/^\d+\. /,'')));const [x,y,w,h]=l.rect,[a,b]=l.position;assert.ok(x>=0&&y>=0&&x+w<=q.dimensions[0]+1&&y+h<=q.dimensions[1]+1);assert.ok(Math.max(0,x-a,a-x-w)+Math.max(0,y-b,b-y-h)<80,q.name+' detached label');}
   assert.match(figure,/<p class="context-action-note">[^<]+<\/p>/);
  }
 });

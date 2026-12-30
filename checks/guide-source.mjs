@@ -9,14 +9,17 @@ export function verifyGuideBadgeSource(css){
 }
 const numbers=(value,n)=>{const a=value.split(',').map(Number);assert.equal(a.length,n);assert.ok(a.every(Number.isSafeInteger));return a;};
 export function verifyGuideSource(html,site,expectedSteps,expectedFigures){
- const steps=[...html.matchAll(/<section class="sop-step">([\s\S]*?)<\/section>/g)];
- assert.equal(steps.length,expectedSteps);
+ const steps=[...html.matchAll(/<section class="sop-step"[^>]*data-origin-topic="(\d+)" data-guide-mode="(desktop|mobile)">([\s\S]*?)<\/section>/g)];
+ for(const mode of ["desktop","mobile"])assert.equal(new Set(steps.filter(x=>x[2]===mode).map(x=>x[1])).size,expectedSteps);
+ assert.ok(html.includes("guide-mode-switch")&&html.includes("guide-toc"));
  const ids=new Set();let boxes=0;
- for(const [,step] of steps){
-  assert.equal((step.match(/<h4 class="device-label">電腦操作<\/h4>/g)||[]).length,1);
-  assert.equal((step.match(/<h4 class="device-label">手機操作<\/h4>/g)||[]).length,1);
+ for(const [,origin,mode,step] of steps){
+  let expectedNumber=0;
+  assert.equal((step.match(/<h4 class="device-label">電腦操作<\/h4>/g)||[]).length,mode==='desktop'?1:0);
+  assert.equal((step.match(/<h4 class="device-label">手機操作<\/h4>/g)||[]).length,mode==='mobile'?1:0);
   const figures=[...step.matchAll(/<figure class="shot-panel" data-figure="([^"]+)" data-device="(desktop|mobile)">([\s\S]*?)<\/figure>/g)];
-  for(const d of ['desktop','mobile'])assert.ok(figures.some(f=>f[2]===d));
+  assert.ok(figures.every(f=>f[2]===mode));
+  const nums=[...step.matchAll(/data-topic-number="(\d+)"/g)].map(x=>Number(x[1]));const list=step.match(/<ol class="topic-actions">([\s\S]*?)<\/ol>/);assert.ok(list);assert.deepEqual(nums,Array.from({length:nums.length},(_,i)=>i+1));assert.equal((list[1].match(/<li>/g)||[]).length,nums.length);assert.ok((step.match(/<figure\b/g)||[]).length<=3);
   for(const [,id,device,figure] of figures){
    assert.ok(!ids.has(id)&&id.startsWith(device+'-'));ids.add(id);
    const c=figure.match(/class="capture" data-crop="([^"]+)" data-source="([^"]+)"/);
@@ -49,8 +52,8 @@ export function verifyGuideSource(html,site,expectedSteps,expectedFigures){
 
 // The main guide follows the actual complete operation, not a list of controls.
 export function verifyGuideWorkflow(html){
- const split=html.split('<h2>功能與按鈕詳解</h2>');assert.equal(split.length,2);
- const steps=[...split[0].matchAll(/<section class="sop-step">([\s\S]*?)<\/section>/g)];
+ const sections=[...html.matchAll(/<section class="sop-step"[^>]*data-origin-topic="(\d+)" data-guide-mode="(desktop|mobile)">([\s\S]*?)<\/section>/g)];
+ const steps=Array.from({length:5},(_,i)=>[null,sections.filter(x=>Number(x[1])===i+1).map(x=>x[3]).join('')]);
  const plan=[
   ['載入背景與前景照片',['背景照片選擇','前景照片選擇']],
   ['前景去背與修邊',['點背景去背','擦除','還原']],
@@ -60,19 +63,19 @@ export function verifyGuideWorkflow(html){
  ];
  assert.equal(steps.length,plan.length,'main flow requires five complete operations, not optional control catalogues');
  for(const [i,[title,controls]] of plan.entries()){
-  const step=steps[i][1];assert.ok(step.startsWith('<h3>步驟 '+(i+1)+'：'+title+'</h3>'));
+  const step=steps[i][1];for(const mode of ['desktop','mobile'])assert.ok(sections.filter(x=>Number(x[1])===i+1&&x[2]===mode).some(x=>x[3].includes('<h3>'+title)));
   for(const device of ['desktop','mobile']){
    const figures=[...step.matchAll(/<figure class="shot-panel" data-figure="[^"]+" data-device="(desktop|mobile)">([\s\S]*?)<\/figure>/g)].filter(f=>f[1]===device);
    for(const name of controls)assert.ok(figures.some(f=>f[2].includes('data-control="'+name+'"')),'actual '+name+' in step '+(i+1)+' '+device);
   }
  }
- assert.equal((split[1].match(/<h3>步驟 /g)||[]).length,0,'optional controls are not mandatory numbered steps');
- assert.ok(split[1].includes('AI 主體點選')&&split[1].includes('AI 塗抹/畫線'),'alternate AI method remains documented');
- const notes=[...split[1].matchAll(/<h3>([^<]+)<\/h3><div class="workflow-note"><p>([\s\S]*?)<\/p>/g)];
- const paragraph=title=>notes.find(m=>m[1]===title)?.[2]??'';
+ const appendix=sections.filter(x=>Number(x[1])>5).map(x=>x[3]).join('');assert.equal((appendix.match(/<h3>步驟 /g)||[]).length,0,'optional controls are not mandatory numbered steps');
+ assert.ok(appendix.includes('AI 主體點選')&&appendix.includes('AI 塗抹/畫線'),'alternate AI method remains documented');
+ const notes=[...appendix.matchAll(/<h3>([^<]+)<\/h3><div class="workflow-note"><p>([\s\S]*?)<\/p>/g)];
+ const paragraph=title=>notes.filter(m=>m[1].startsWith(title)).map(m=>m[2]);
  const optics=paragraph('陰影方向、光包覆與顆粒'),view=paragraph('即時融入微調與還原');
- for(const [label,meaning] of [['主體模糊','景深'],['對比','明暗差'],['飽和度','色彩濃淡']])assert.ok(optics.includes(label)&&optics.includes(meaning),'explain actual '+label+' in workflow paragraph, not only figure caption');
- assert.ok(view.includes('縮小')&&view.includes('只改變預覽視角')&&view.includes('定位主體')&&view.includes('控制點'),'explain actual preview controls without implying output resize');
+ for(const [label,meaning] of [['主體模糊','景深'],['對比','明暗差'],['飽和度','色彩濃淡']])assert.ok(optics.length===2&&optics.every(x=>x.includes(label)&&x.includes(meaning)),'explain actual '+label+' in workflow paragraph, not only figure caption');
+ assert.ok(view.length===2&&view.every(x=>x.includes('縮小')&&x.includes('只改變預覽視角')&&x.includes('定位主體')&&x.includes('控制點')),'explain actual preview controls without implying output resize');
  assert.ok(html.includes('使用現行氣體偵測器型錄的 GX-2012 及 SP-220 原始照片'),'screenshot source disclosed once');
  return true;
 }
