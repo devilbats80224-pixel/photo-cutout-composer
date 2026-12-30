@@ -1,0 +1,227 @@
+{
+  "schema": "actual-native-public-source-picker-v1",
+  "app": "photo",
+  "commit": "8610040867b4e54a429af50fac4c6dee5edf9e7c",
+  "runtimeSHA": "f919570056e6f3c7dd131dbe22387b8c2f02dcb9a07f70d81a0421e3a1e509a2",
+  "publicSourceSHA": "d92c8f206a153793821f9853291bf2c2983ce2ca6bd2426c7d4ce987368a3ab6",
+  "productionWrites": false,
+  "privateFilesRead": false,
+  "actualNativeChooser": true,
+  "captures": [
+    {
+      "name": "bgInput-native.png",
+      "sha256": "d7af0d4c5e67126a5ef714261ea6e6cec66baa11cbc0e06f10a56492a74e12ed",
+      "bytes": 108412,
+      "dimensions": [
+        1440,
+        1000
+      ],
+      "controls": [
+        {
+          "x": 189,
+          "y": 122,
+          "width": 999,
+          "height": 32
+        },
+        {
+          "x": 1108,
+          "y": 841,
+          "width": 90,
+          "height": 47
+        }
+      ],
+      "nativeOS": true,
+      "windowTitle": "Open File",
+      "windowGeometry": "WINDOW=6291463\nX=84\nY=82\nWIDTH=1124\nHEIGHT=822\nSCREEN=0"
+    },
+    {
+      "name": "bgInput-result.png",
+      "sha256": "8f6ec426e139127f8b8ba09ad297c5e60cacea2ca29dbf206cd64f82341a866e",
+      "bytes": 350651,
+      "dimensions": [
+        1280,
+        844
+      ],
+      "controls": [
+        {
+          "x": 37,
+          "y": 311.421875,
+          "width": 382,
+          "height": 45
+        }
+      ]
+    },
+    {
+      "name": "fgInput-native.png",
+      "sha256": "f54fdce7a3742e18a1784ea1c9da7e5130cc4d3f294c963da9645f564418029e",
+      "bytes": 112332,
+      "dimensions": [
+        1440,
+        1000
+      ],
+      "controls": [
+        {
+          "x": 189,
+          "y": 122,
+          "width": 999,
+          "height": 32
+        },
+        {
+          "x": 1108,
+          "y": 841,
+          "width": 90,
+          "height": 47
+        }
+      ],
+      "nativeOS": true,
+      "windowTitle": "Open File",
+      "windowGeometry": "WINDOW=6292528\nX=84\nY=82\nWIDTH=1124\nHEIGHT=822\nSCREEN=0"
+    },
+    {
+      "name": "fgInput-result.png",
+      "sha256": "d9158e4afa517dfab0c7cc0086d29985552974dbe61ad76ba0ea94391f84327b",
+      "bytes": 310113,
+      "dimensions": [
+        1280,
+        844
+      ],
+      "controls": [
+        {
+          "x": 37,
+          "y": 399.421875,
+          "width": 382,
+          "height": 45
+        }
+      ]
+    }
+  ],
+  "artifact": {
+    "runId": 52692485250,
+    "artifactId": 18216613349,
+    "sha256": "861fa41f156c3327c9dbe31a545fe1d7fe67ab0bb3acf6e226fbb77028edc466"
+  },
+  "publicPresentation": [
+    {
+      "name": "actual-picker-bginput-native.png",
+      "sourceName": "bgInput-native.png",
+      "sha256": "d7af0d4c5e67126a5ef714261ea6e6cec66baa11cbc0e06f10a56492a74e12ed",
+      "dimensions": [
+        1440,
+        1000
+      ],
+      "labels": [
+        {
+          "text": "1. 選背景檔",
+          "rect": [
+            296,
+            68,
+            904,
+            34
+          ],
+          "position": [
+            600,
+            104
+          ]
+        },
+        {
+          "text": "2. 點開啟",
+          "rect": [
+            1115,
+            844,
+            85,
+            34
+          ],
+          "position": [
+            1105,
+            884
+          ]
+        }
+      ]
+    },
+    {
+      "name": "actual-picker-bginput-result.png",
+      "sourceName": "bgInput-result.png",
+      "sha256": "8f6ec426e139127f8b8ba09ad297c5e60cacea2ca29dbf206cd64f82341a866e",
+      "dimensions": [
+        1280,
+        844
+      ],
+      "labels": [
+        {
+          "text": "3. 核對背景檔名",
+          "rect": [
+            37,
+            311.421875,
+            382,
+            45
+          ],
+          "position": [
+            180,
+            282
+          ]
+        }
+      ]
+    },
+    {
+      "name": "actual-picker-fginput-native.png",
+      "sourceName": "fgInput-native.png",
+      "sha256": "f54fdce7a3742e18a1784ea1c9da7e5130cc4d3f294c963da9645f564418029e",
+      "dimensions": [
+        1440,
+        1000
+      ],
+      "labels": [
+        {
+          "text": "4. 選前景檔",
+          "rect": [
+            296,
+            68,
+            904,
+            34
+          ],
+          "position": [
+            600,
+            104
+          ]
+        },
+        {
+          "text": "5. 點開啟",
+          "rect": [
+            1115,
+            844,
+            85,
+            34
+          ],
+          "position": [
+            1105,
+            884
+          ]
+        }
+      ]
+    },
+    {
+      "name": "actual-picker-fginput-result.png",
+      "sourceName": "fgInput-result.png",
+      "sha256": "d9158e4afa517dfab0c7cc0086d29985552974dbe61ad76ba0ea94391f84327b",
+      "dimensions": [
+        1280,
+        844
+      ],
+      "labels": [
+        {
+          "text": "6. 核對前景檔名",
+          "rect": [
+            37,
+            399.421875,
+            382,
+            45
+          ],
+          "position": [
+            180,
+            369
+          ]
+        }
+      ]
+    }
+  ]
+}

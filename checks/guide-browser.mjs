@@ -55,6 +55,13 @@ export async function verifyGuideBrowser(browser,site,mobile,mobileOpts,expected
       boxes++;
      }
     }
+    const overlaps=(a,b)=>a.left<b.right-.01&&a.right>b.left+.01&&a.top<b.bottom-.01&&a.bottom>b.top+.01;
+    for(const f of [...figures,...document.querySelectorAll('.native-picker-shot')]){
+     const native=f.classList.contains('native-picker-shot'),im=f.querySelector('img').getBoundingClientRect(),labels=[...f.querySelectorAll(native?'.native-picker-label':'.context-action')],marks=[...f.querySelectorAll(native?'.native-picker-box':'.red-box')];
+     if(labels.length!==marks.length||!f.querySelector('.context-action-note'))mistakes.push('missing per-control action '+f.querySelector('img').getAttribute('src'));
+     labels.forEach((l,i)=>{const t=l.getBoundingClientRect();if(t.left<im.left-.5||t.right>im.right+.5||t.top<im.top-.5||t.bottom>im.bottom+.5||marks.some((m,j)=>(native||i!==j)&&overlaps(t,m.getBoundingClientRect()))||labels.some((a,j)=>j!==i&&overlaps(t,a.getBoundingClientRect())))mistakes.push('overlapping local action '+l.textContent);});
+    }
+    if(document.querySelectorAll('.native-picker-shot').length!==4)mistakes.push('genuine file selection sequence missing');
     return {count:figures.length,boxes,mistakes,ids:figures.map(f=>f.dataset.figure)};
    });
    assert.equal(result.count,expectedFigures);assert.ok(result.boxes>=result.count);
