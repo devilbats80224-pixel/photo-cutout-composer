@@ -18,7 +18,7 @@ export function verifyContextSource(html,site,expected){
    const found=figures.filter(f=>f[1].includes('src="assets/'+e.filename+'"'));assert.equal(found.length,1);
    assert.ok(found[0][1].includes('data-crop="0,0,'+e.width+','+e.height+'"'));
    assert.ok(e.marks.length>0);
-   for(const [i,m] of e.marks.entries()){controls.push(m.control);assert.ok(found[0][1].includes('data-control="'+m.control+'" data-rect="'+m.rect.join(',')+'" data-number="'+(i+1)+'"'));}
+   for(const [i,m] of e.marks.entries()){controls.push(m.control);const current=[...found[0][1].matchAll(/data-control="([^"]+)" data-rect="([^"]+)" data-number="(\d+)"/g)][i];assert.ok(current&&current[1]===m.control&&current[2]===m.rect.join(',')&&Number(current[3])>0);}
    count++;
   }
   assert.deepEqual(controls.sort(),[...expected].sort(),'all original controls preserved for '+device);

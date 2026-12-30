@@ -318,3 +318,12 @@
 .native-fginput-native-2-label{left:76.73611111%;top:88.40000000%;font-size:1.11111111cqw}
 .native-fginput-result-1-box{left:2.89062500%;top:47.32486671%;width:29.84375000%;height:5.33175355%}
 .native-fginput-result-1-label{left:14.06250000%;top:43.72037915%;font-size:1.25000000cqw}
+
+.guide-mode-switch{display:flex;gap:8px;justify-content:center;margin:14px 0}.guide-mode-switch a{padding:10px 22px;border-radius:10px;border:1px solid #b5c4d2;text-decoration:none;font-weight:700;color:#17364d;background:white}.guide-mode-switch a:focus-visible{outline:3px solid #176a75;outline-offset:3px}.mode-mobile{display:none}.desktop-mode-link{background:#176c6a!important;color:white!important}
+@media(max-width:760px){.mode-mobile{display:block}.mode-desktop{display:none}.guide-mode-switch .desktop-mode-link{background:white!important;color:#17364d!important}.guide-mode-switch .mobile-mode-link{background:#176c6a!important;color:white!important}}
+body:has(#guide-desktop:target,#guide-desktop :target) .mode-desktop,body:has(#guide-mobile:target,#guide-mobile :target) .mode-mobile{display:block}
+body:has(#guide-desktop:target,#guide-desktop :target) .mode-mobile,body:has(#guide-mobile:target,#guide-mobile :target) .mode-desktop{display:none}
+body:has(#guide-desktop:target,#guide-desktop :target) .desktop-mode-link,body:has(#guide-mobile:target,#guide-mobile :target) .mobile-mode-link{background:#176c6a!important;color:white!important}
+body:has(#guide-desktop:target,#guide-desktop :target) .mobile-mode-link,body:has(#guide-mobile:target,#guide-mobile :target) .desktop-mode-link{background:white!important;color:#17364d!important}
+.guide-toc{background:#f3f7fa;border:1px solid #ccd6e1;border-radius:12px;padding:10px 18px}.topic-actions{padding-left:1.7rem;color:#151515;line-height:1.55}.topic-actions li{margin:.4em 0}.mode-desktop .device-panel{width:auto}
+@media print{.guide-mode-switch,.guide-toc{display:none}.sop-step{break-before:page}.shot-panel,.native-picker-shot{break-inside:avoid-page}}

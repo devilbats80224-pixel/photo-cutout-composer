@@ -26,15 +26,16 @@ export async function verifyGuideBrowser(browser,site,mobile,mobileOpts,expected
   await page.evaluate(async()=>{await Promise.all([...document.images].map(i=>i.decode()));});
   for(const width of mobile?[375,390,430]:[1280]){
    await page.setViewportSize({width,height:mobile?664:900});
-   const result=await page.evaluate(()=>{
+   for(const mode of ['desktop','mobile']){await page.locator('.'+mode+'-mode-link').click();assert.equal(await page.locator('.mode-'+mode).isVisible(),true);assert.equal(await page.locator('.mode-'+(mode==='desktop'?'mobile':'desktop')).isVisible(),false);
+   const result=await page.evaluate((mode)=>{
     const mistakes=[];const rect=(s)=>s.split(',').map(Number);
     const near=(a,b)=>Math.abs(a-b)<=1.0;
-    const figures=[...document.querySelectorAll('figure[data-figure]')];let boxes=0;
+    const figures=[...document.querySelectorAll('.mode-'+mode+' figure[data-figure]')];let boxes=0;
     if(document.querySelector('.full-original')||document.body.textContent.includes('查看完整原始截圖'))mistakes.push('raw-link');
     if(document.documentElement.scrollWidth>innerWidth+1)mistakes.push('page-overflow');
-    for(const step of document.querySelectorAll('.sop-step')){
+    for(const step of document.querySelectorAll('.mode-'+mode+' .sop-step')){
      const names=[...step.querySelectorAll('h4.device-label')].map(e=>e.textContent.trim());
-     if(names.join('|')!=='電腦操作|手機操作')mistakes.push('device-headings');
+     if(names.join('|')!==(mode==='desktop'?'電腦操作':'手機操作'))mistakes.push('device-headings');
     }
     for(const f of figures){
      const id=f.dataset.figure,c=f.querySelector('.capture'),im=c.querySelector('img'),a=c.getBoundingClientRect(),b=im.getBoundingClientRect();
@@ -56,16 +57,16 @@ export async function verifyGuideBrowser(browser,site,mobile,mobileOpts,expected
      }
     }
     const overlaps=(a,b)=>a.left<b.right-.01&&a.right>b.left+.01&&a.top<b.bottom-.01&&a.bottom>b.top+.01;
-    for(const f of [...figures,...document.querySelectorAll('.native-picker-shot')]){
+    for(const f of [...figures,...document.querySelectorAll('.mode-'+mode+' .native-picker-shot')]){
      const native=f.classList.contains('native-picker-shot'),im=f.querySelector('img').getBoundingClientRect(),labels=[...f.querySelectorAll(native?'.native-picker-label':'.context-action')],marks=[...f.querySelectorAll(native?'.native-picker-box':'.red-box')];
      if(labels.length!==marks.length||!f.querySelector('.context-action-note'))mistakes.push('missing per-control action '+f.querySelector('img').getAttribute('src'));
      labels.forEach((l,i)=>{const t=l.getBoundingClientRect();if(t.left<im.left-.5||t.right>im.right+.5||t.top<im.top-.5||t.bottom>im.bottom+.5||marks.some((m,j)=>(native||i!==j)&&overlaps(t,m.getBoundingClientRect()))||labels.some((a,j)=>j!==i&&overlaps(t,a.getBoundingClientRect())))mistakes.push('overlapping local action '+l.textContent);});
     }
-    if(document.querySelectorAll('.native-picker-shot').length!==4)mistakes.push('genuine file selection sequence missing');
+    if(document.querySelectorAll('.mode-'+mode+' .native-picker-shot').length!==(mode==='desktop'?4:0))mistakes.push('genuine file selection sequence missing');
     return {count:figures.length,boxes,mistakes,ids:figures.map(f=>f.dataset.figure)};
-   });
-   assert.equal(result.count,expectedFigures);assert.ok(result.boxes>=result.count);
-   assert.deepEqual(result.mistakes,[], 'actual guide geometry at '+width+'px');
+   },mode);
+   assert.equal(result.count,await page.locator(".mode-"+mode+" figure[data-figure]").count());assert.ok(result.boxes>=result.count);
+   assert.deepEqual(result.mistakes,[], 'actual guide geometry at '+width+'px '+mode);assert.equal(await page.locator('figure[data-figure]').count(),expectedFigures);
    console.log('Actual guide crop / named red controls',width,'px',result.count,'figures',result.boxes,'boxes');
    // One temporary visual review artifact, only guide crops, not repeat app screenshots.
    if(((mobile&&width===390)||(!mobile&&width===1280))&&process.env.SOP_GUIDE_CAPTURE_DIR){
@@ -76,6 +77,8 @@ export async function verifyGuideBrowser(browser,site,mobile,mobileOpts,expected
      await target.scrollIntoViewIfNeeded();
      await target.screenshot({path:resolve(process.env.SOP_GUIDE_CAPTURE_DIR,id+'.png'),scale:'css'});
     }
+   }
+   const link=page.locator('.mode-'+mode+' .guide-toc a').first();await link.click();await page.reload();assert.equal(await page.locator('.mode-'+mode).isVisible(),true);
    }
   }
   assert.deepEqual(egress,[],'guide made unexpected external request');

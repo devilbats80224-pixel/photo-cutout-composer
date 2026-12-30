@@ -107,9 +107,19 @@ jobs:
           retention-days: 7
   mobile:
     name: iPhone WebKit actual app regression
-    runs-on: macos-26
+    # GitHub documents macos-latest and macos-26 as the same standard
+    # macOS 26 arm64 image; use its alternate queue label, never a weaker OS.
+    runs-on: macos-latest
     timeout-minutes: 10
     steps:
+      - name: Require the same native macOS 26 ARM runner before actual Safari testing
+        run: |
+          actual_arch="$(uname -m)"
+          actual_os="$(sw_vers -productVersion)"
+          if [ "$actual_arch" != "arm64" ] || [ "${actual_os%%.*}" != "26" ]; then
+            printf '### First failing case: native runner identity\nExpected macOS 26 arm64; actual %s %s. Required WebKit tests were not run.\n' "$actual_os" "$actual_arch" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
