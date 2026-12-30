@@ -1,0 +1,33 @@
+name: Exact native selection guide capture
+on:
+  push:
+    branches: [qa/numbered-sop-popup-capture-20261230]
+    paths: ['checks/native-context-picker.mjs','.github/workflows/native-context-picker.yml']
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '24'}
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb openbox xdotool imagemagick
+      - name: Verify existing public sample bytes and capture genuine native file chooser
+        run: |
+          mkdir -p "$RUNNER_TEMP/SOP-Public-Home/Documents/SOP-Public" "$RUNNER_TEMP/SOP-Public-Home/Downloads" "$RUNNER_TEMP/popup"
+          curl -fsSL 'https://raw.githubusercontent.com/devilbats80224-pixel/gas-detector-app/59bcf8b5e89b9f9f2a4c720583979c040f1be98a/site/index.single.html' -o "$RUNNER_TEMP/public-guide-source.html"
+          echo 'd92c8f206a153793821f9853291bf2c2983ce2ca6bd2426c7d4ce987368a3ab6  '${RUNNER_TEMP}'/public-guide-source.html' | sha256sum -c -
+          xvfb-run -a -s '-screen 0 1440x1000x24' bash -c 'openbox >/dev/null 2>&1 & WM=$!; trap "kill $WM 2>/dev/null || true" EXIT; sleep 1; node checks/native-context-picker.mjs photo "$RUNNER_TEMP/popup" "$RUNNER_TEMP/SOP-Public-Home" "$RUNNER_TEMP/public-guide-source.html"'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exact-native-picker-proof
+          path: ${{ runner.temp }}/popup
+          if-no-files-found: warn
+          retention-days: 2
