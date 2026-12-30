@@ -1,0 +1,1146 @@
+[
+  {
+    "file": "context-desktop-import-01.png",
+    "number": 1,
+    "text": "1. 選背景照片",
+    "pixels": [
+      241,
+      317,
+      118,
+      24
+    ]
+  },
+  {
+    "file": "context-desktop-import-01.png",
+    "number": 2,
+    "text": "2. 選前景照片",
+    "pixels": [
+      241,
+      423,
+      118,
+      24
+    ]
+  },
+  {
+    "file": "context-mobile-import-01.png",
+    "number": 1,
+    "text": "1. 選背景照片",
+    "pixels": [
+      235,
+      402,
+      111,
+      23
+    ]
+  },
+  {
+    "file": "context-mobile-import-01.png",
+    "number": 2,
+    "text": "2. 選前景照片",
+    "pixels": [
+      235,
+      508,
+      111,
+      23
+    ]
+  },
+  {
+    "file": "context-desktop-cutout-02.png",
+    "number": 1,
+    "text": "1. 點背景去背",
+    "pixels": [
+      561,
+      313,
+      118,
+      24
+    ]
+  },
+  {
+    "file": "context-desktop-cutout-02.png",
+    "number": 2,
+    "text": "2. 刷去多餘區",
+    "pixels": [
+      583,
+      281,
+      118,
+      24
+    ]
+  },
+  {
+    "file": "context-desktop-cutout-02.png",
+    "number": 3,
+    "text": "3. 刷回主體",
+    "pixels": [
+      722,
+      334,
+      102,
+      24
+    ]
+  },
+  {
+    "file": "context-mobile-cutout-02.png",
+    "number": 1,
+    "text": "1. 點背景去背",
+    "pixels": [
+      43,
+      404,
+      111,
+      23
+    ]
+  },
+  {
+    "file": "context-mobile-cutout-02.png",
+    "number": 2,
+    "text": "2. 刷去多餘區",
+    "pixels": [
+      37,
+      451,
+      111,
+      23
+    ]
+  },
+  {
+    "file": "context-mobile-cutout-02.png",
+    "number": 3,
+    "text": "3. 刷回主體",
+    "pixels": [
+      37,
+      501,
+      96,
+      23
+    ]
+  },
+  {
+    "file": "context-desktop-position-03.png",
+    "number": 1,
+    "text": "1. 拖主體定位",
+    "pixels": [
+      53,
+      179,
+      118,
+      24
+    ]
+  },
+  {
+    "file": "context-mobile-position-03.png",
+    "number": 1,
+    "text": "1. 拖主體定位",
+    "pixels": [
+      47,
+      249,
+      111,
+      23
+    ]
+  },
+  {
+    "file": "context-desktop-edge-colour-04.png",
+    "number": 1,
+    "text": "1. 調整羽化",
+    "pixels": [
+      1139,
+      585,
+      102,
+      24
+    ]
+  },
+  {
+    "file": "context-desktop-edge-colour-04.png",
+    "number": 2,
+    "text": "2. 調整亮度",
+    "pixels": [
+      952,
+      827,
+      102,
+      24
+    ]
+  },
+  {
+    "file": "context-desktop-edge-colour-04.png",
+    "number": 3,
+    "text": "3. 調整色溫",
+    "pixels": [
+      1112,
+      1092,
+      102,
+      24
+    ]
+  },
+  {
+    "file": "context-desktop-edge-colour-05.png",
+    "number": 1,
+    "text": "1. 調整影子",
+    "pixels": [
+      892,
+      542,
+      102,
+      24
+    ]
+  },
+  {
+    "file": "context-desktop-auto-blend-06.png",
+    "number": 1,
+    "text": "1. 點自動融入",
+    "pixels": [
+      158,
+      515,
+      118,
+      24
+    ]
+  },
+  {
+    "file": "context-mobile-edge-colour-04.png",
+    "number": 1,
+    "text": "1. 調整羽化",
+    "pixels": [
+      103,
+      385,
+      96,
+      23
+    ]
+  },
+  {
+    "file": "context-mobile-edge-colour-04.png",
+    "number": 2,
+    "text": "2. 調整亮度",
+    "pixels": [
+      76,
+      649,
+      96,
+      23
+    ]
+  },
+  {
+    "file": "context-mobile-edge-colour-05.png",
+    "number": 1,
+    "text": "1. 調整色溫",
+    "pixels": [
+      76,
+      385,
+      96,
+      23
+    ]
+  },
+  {
+    "file": "context-mobile-edge-colour-05.png",
+    "number": 2,
+    "text": "2. 調整影子",
+    "pixels": [
+      103,
+      473,
+      96,
+      23
+    ]
+  },
+  {
+    "file": "context-mobile-auto-blend-06.png",
+    "number": 1,
+    "text": "1. 點自動融入",
+    "pixels": [
+      43,
+      405,
+      111,
+      23
+    ]
+  },
+  {
+    "file": "context-desktop-preview-07.png",
+    "number": 1,
+    "text": "1. 放大核對",
+    "pixels": [
+      166,
+      643,
+      102,
+      24
+    ]
+  },
+  {
+    "file": "context-desktop-preview-07.png",
+    "number": 2,
+    "text": "2. 回全圖核對",
+    "pixels": [
+      272,
+      643,
+      118,
+      24
+    ]
+  },
+  {
+    "file": "context-desktop-preview-08.png",
+    "number": 1,
+    "text": "1. 拖主體定位",
+    "pixels": [
+      53,
+      179,
+      118,
+      24
+    ]
+  },
+  {
+    "file": "context-desktop-export-09.png",
+    "number": 1,
+    "text": "1. 下載 PNG",
+    "pixels": [
+      163,
+      515,
+      109,
+      24
+    ]
+  },
+  {
+    "file": "context-desktop-export-09.png",
+    "number": 2,
+    "text": "2. 下載 JPG",
+    "pixels": [
+      373,
+      574,
+      109,
+      24
+    ]
+  },
+  {
+    "file": "context-mobile-preview-07.png",
+    "number": 1,
+    "text": "1. 放大核對",
+    "pixels": [
+      50,
+      405,
+      96,
+      23
+    ]
+  },
+  {
+    "file": "context-mobile-preview-07.png",
+    "number": 2,
+    "text": "2. 回全圖核對",
+    "pixels": [
+      200,
+      446,
+      111,
+      23
+    ]
+  },
+  {
+    "file": "context-mobile-preview-08.png",
+    "number": 1,
+    "text": "1. 拖主體定位",
+    "pixels": [
+      47,
+      249,
+      111,
+      23
+    ]
+  },
+  {
+    "file": "context-mobile-export-09.png",
+    "number": 1,
+    "text": "1. 下載 PNG",
+    "pixels": [
+      46,
+      403,
+      102,
+      23
+    ]
+  },
+  {
+    "file": "context-mobile-export-09.png",
+    "number": 2,
+    "text": "2. 下載 JPG",
+    "pixels": [
+      37,
+      452,
+      102,
+      23
+    ]
+  },
+  {
+    "file": "context-desktop-ai-10.png",
+    "number": 1,
+    "text": "1. 點選主體",
+    "pixels": [
+      720,
+      313,
+      102,
+      24
+    ]
+  },
+  {
+    "file": "context-desktop-ai-10.png",
+    "number": 2,
+    "text": "2. 標主體範圍",
+    "pixels": [
+      835,
+      313,
+      118,
+      24
+    ]
+  },
+  {
+    "file": "context-desktop-ai-10.png",
+    "number": 3,
+    "text": "3. 核對AI完成",
+    "pixels": [
+      335,
+      394,
+      122,
+      24
+    ]
+  },
+  {
+    "file": "context-mobile-ai-10.png",
+    "number": 1,
+    "text": "1. 點選主體",
+    "pixels": [
+      43,
+      404,
+      96,
+      23
+    ]
+  },
+  {
+    "file": "context-mobile-ai-10.png",
+    "number": 2,
+    "text": "2. 標主體範圍",
+    "pixels": [
+      37,
+      451,
+      111,
+      23
+    ]
+  },
+  {
+    "file": "context-mobile-ai-10.png",
+    "number": 3,
+    "text": "3. 核對AI完成",
+    "pixels": [
+      239,
+      569,
+      114,
+      23
+    ]
+  },
+  {
+    "file": "context-desktop-mask-tune-11.png",
+    "number": 1,
+    "text": "1. 點智慧去背",
+    "pixels": [
+      955,
+      313,
+      118,
+      24
+    ]
+  },
+  {
+    "file": "context-desktop-mask-tune-11.png",
+    "number": 2,
+    "text": "2. 恢復遮罩",
+    "pixels": [
+      1077,
+      313,
+      102,
+      24
+    ]
+  },
+  {
+    "file": "context-desktop-mask-tune-11.png",
+    "number": 3,
+    "text": "3. 調色差門檻",
+    "pixels": [
+      577,
+      440,
+      118,
+      24
+    ]
+  },
+  {
+    "file": "context-desktop-mask-tune-11.png",
+    "number": 4,
+    "text": "4. 調邊緣柔化",
+    "pixels": [
+      937,
+      440,
+      118,
+      24
+    ]
+  },
+  {
+    "file": "context-desktop-mask-tune-11.png",
+    "number": 5,
+    "text": "5. 調筆刷粗細",
+    "pixels": [
+      547,
+      530,
+      118,
+      24
+    ]
+  },
+  {
+    "file": "context-desktop-mask-tune-11.png",
+    "number": 6,
+    "text": "6. 調筆刷柔邊",
+    "pixels": [
+      937,
+      530,
+      118,
+      24
+    ]
+  },
+  {
+    "file": "context-mobile-mask-tune-11.png",
+    "number": 1,
+    "text": "1. 點智慧去背",
+    "pixels": [
+      37,
+      404,
+      111,
+      23
+    ]
+  },
+  {
+    "file": "context-mobile-mask-tune-11.png",
+    "number": 2,
+    "text": "2. 恢復遮罩",
+    "pixels": [
+      43,
+      454,
+      96,
+      23
+    ]
+  },
+  {
+    "file": "context-mobile-mask-tune-11.png",
+    "number": 3,
+    "text": "3. 調色差門檻",
+    "pixels": [
+      133,
+      562,
+      111,
+      23
+    ]
+  },
+  {
+    "file": "context-mobile-mask-tune-11.png",
+    "number": 4,
+    "text": "4. 調邊緣柔化",
+    "pixels": [
+      103,
+      652,
+      111,
+      23
+    ]
+  },
+  {
+    "file": "context-mobile-mask-tune-11.png",
+    "number": 5,
+    "text": "5. 調筆刷粗細",
+    "pixels": [
+      103,
+      742,
+      111,
+      23
+    ]
+  },
+  {
+    "file": "context-mobile-mask-tune-12.png",
+    "number": 1,
+    "text": "1. 調筆刷柔邊",
+    "pixels": [
+      103,
+      386,
+      111,
+      23
+    ]
+  },
+  {
+    "file": "context-desktop-precise-position-12.png",
+    "number": 1,
+    "text": "1. 調主體寬",
+    "pixels": [
+      890,
+      616,
+      102,
+      24
+    ]
+  },
+  {
+    "file": "context-desktop-precise-position-12.png",
+    "number": 2,
+    "text": "2. 調主體高",
+    "pixels": [
+      887,
+      718,
+      102,
+      24
+    ]
+  },
+  {
+    "file": "context-desktop-precise-position-12.png",
+    "number": 3,
+    "text": "3. 調水平位置",
+    "pixels": [
+      890,
+      821,
+      118,
+      24
+    ]
+  },
+  {
+    "file": "context-desktop-precise-position-12.png",
+    "number": 4,
+    "text": "4. 調垂直位置",
+    "pixels": [
+      890,
+      924,
+      118,
+      24
+    ]
+  },
+  {
+    "file": "context-desktop-precise-position-12.png",
+    "number": 5,
+    "text": "5. 轉主體角度",
+    "pixels": [
+      887,
+      1026,
+      118,
+      24
+    ]
+  },
+  {
+    "file": "context-desktop-precise-position-12.png",
+    "number": 6,
+    "text": "6. 調透明度",
+    "pixels": [
+      887,
+      1126,
+      102,
+      24
+    ]
+  },
+  {
+    "file": "context-mobile-precise-position-13.png",
+    "number": 1,
+    "text": "1. 調主體寬",
+    "pixels": [
+      103,
+      385,
+      96,
+      23
+    ]
+  },
+  {
+    "file": "context-mobile-precise-position-13.png",
+    "number": 2,
+    "text": "2. 調主體高",
+    "pixels": [
+      103,
+      473,
+      96,
+      23
+    ]
+  },
+  {
+    "file": "context-mobile-precise-position-13.png",
+    "number": 3,
+    "text": "3. 調水平位置",
+    "pixels": [
+      103,
+      561,
+      111,
+      23
+    ]
+  },
+  {
+    "file": "context-mobile-precise-position-13.png",
+    "number": 4,
+    "text": "4. 調垂直位置",
+    "pixels": [
+      103,
+      649,
+      111,
+      23
+    ]
+  },
+  {
+    "file": "context-mobile-precise-position-13.png",
+    "number": 5,
+    "text": "5. 轉主體角度",
+    "pixels": [
+      76,
+      737,
+      111,
+      23
+    ]
+  },
+  {
+    "file": "context-mobile-precise-position-14.png",
+    "number": 1,
+    "text": "1. 調透明度",
+    "pixels": [
+      103,
+      385,
+      96,
+      23
+    ]
+  },
+  {
+    "file": "context-desktop-advanced-effect-13.png",
+    "number": 1,
+    "text": "1. 減少色邊",
+    "pixels": [
+      952,
+      638,
+      102,
+      24
+    ]
+  },
+  {
+    "file": "context-desktop-advanced-effect-13.png",
+    "number": 2,
+    "text": "2. 調主體模糊",
+    "pixels": [
+      936,
+      738,
+      118,
+      24
+    ]
+  },
+  {
+    "file": "context-desktop-advanced-effect-13.png",
+    "number": 3,
+    "text": "3. 調對比",
+    "pixels": [
+      1109,
+      828,
+      86,
+      24
+    ]
+  },
+  {
+    "file": "context-desktop-advanced-effect-13.png",
+    "number": 4,
+    "text": "4. 調飽和度",
+    "pixels": [
+      1111,
+      1005,
+      102,
+      24
+    ]
+  },
+  {
+    "file": "context-desktop-advanced-effect-13.png",
+    "number": 5,
+    "text": "5. 調光包覆",
+    "pixels": [
+      1070,
+      1152,
+      102,
+      24
+    ]
+  },
+  {
+    "file": "context-desktop-advanced-effect-14.png",
+    "number": 1,
+    "text": "1. 柔化陰影",
+    "pixels": [
+      1070,
+      651,
+      102,
+      24
+    ]
+  },
+  {
+    "file": "context-desktop-advanced-effect-14.png",
+    "number": 2,
+    "text": "2. 橫移陰影",
+    "pixels": [
+      723,
+      753,
+      102,
+      24
+    ]
+  },
+  {
+    "file": "context-desktop-advanced-effect-14.png",
+    "number": 3,
+    "text": "3. 上下移陰影",
+    "pixels": [
+      877,
+      940,
+      118,
+      24
+    ]
+  },
+  {
+    "file": "context-desktop-advanced-effect-14.png",
+    "number": 4,
+    "text": "4. 調光擴散",
+    "pixels": [
+      1070,
+      759,
+      102,
+      24
+    ]
+  },
+  {
+    "file": "context-desktop-advanced-effect-14.png",
+    "number": 5,
+    "text": "5. 調全圖顆粒",
+    "pixels": [
+      1070,
+      876,
+      118,
+      24
+    ]
+  },
+  {
+    "file": "context-mobile-advanced-effect-15.png",
+    "number": 1,
+    "text": "1. 減少色邊",
+    "pixels": [
+      91,
+      385,
+      96,
+      23
+    ]
+  },
+  {
+    "file": "context-mobile-advanced-effect-15.png",
+    "number": 2,
+    "text": "2. 調主體模糊",
+    "pixels": [
+      103,
+      473,
+      111,
+      23
+    ]
+  },
+  {
+    "file": "context-mobile-advanced-effect-15.png",
+    "number": 3,
+    "text": "3. 調對比",
+    "pixels": [
+      76,
+      649,
+      81,
+      23
+    ]
+  },
+  {
+    "file": "context-mobile-advanced-effect-15.png",
+    "number": 4,
+    "text": "4. 調飽和度",
+    "pixels": [
+      91,
+      737,
+      96,
+      23
+    ]
+  },
+  {
+    "file": "context-mobile-advanced-effect-16.png",
+    "number": 1,
+    "text": "1. 柔化陰影",
+    "pixels": [
+      103,
+      385,
+      96,
+      23
+    ]
+  },
+  {
+    "file": "context-mobile-advanced-effect-16.png",
+    "number": 2,
+    "text": "2. 橫移陰影",
+    "pixels": [
+      133,
+      473,
+      96,
+      23
+    ]
+  },
+  {
+    "file": "context-mobile-advanced-effect-16.png",
+    "number": 3,
+    "text": "3. 上下移陰影",
+    "pixels": [
+      133,
+      561,
+      111,
+      23
+    ]
+  },
+  {
+    "file": "context-mobile-advanced-effect-16.png",
+    "number": 4,
+    "text": "4. 調光包覆",
+    "pixels": [
+      88,
+      649,
+      96,
+      23
+    ]
+  },
+  {
+    "file": "context-mobile-advanced-effect-16.png",
+    "number": 5,
+    "text": "5. 調光擴散",
+    "pixels": [
+      118,
+      737,
+      96,
+      23
+    ]
+  },
+  {
+    "file": "context-mobile-advanced-effect-17.png",
+    "number": 1,
+    "text": "1. 調全圖顆粒",
+    "pixels": [
+      103,
+      634,
+      111,
+      23
+    ]
+  },
+  {
+    "file": "context-desktop-quick-adjust-15.png",
+    "number": 1,
+    "text": "1. 縮小檢查",
+    "pixels": [
+      110,
+      643,
+      102,
+      24
+    ]
+  },
+  {
+    "file": "context-desktop-quick-adjust-15.png",
+    "number": 2,
+    "text": "2. 定位主體",
+    "pixels": [
+      385,
+      580,
+      102,
+      24
+    ]
+  },
+  {
+    "file": "context-desktop-quick-adjust-15.png",
+    "number": 3,
+    "text": "3. 更亮",
+    "pixels": [
+      48,
+      554,
+      49,
+      16
+    ]
+  },
+  {
+    "file": "context-desktop-quick-adjust-15.png",
+    "number": 4,
+    "text": "4. 更暗",
+    "pixels": [
+      110,
+      554,
+      49,
+      16
+    ]
+  },
+  {
+    "file": "context-desktop-quick-adjust-15.png",
+    "number": 5,
+    "text": "5. 更暖",
+    "pixels": [
+      173,
+      554,
+      49,
+      16
+    ]
+  },
+  {
+    "file": "context-desktop-quick-adjust-15.png",
+    "number": 6,
+    "text": "6. 更冷",
+    "pixels": [
+      235,
+      554,
+      49,
+      16
+    ]
+  },
+  {
+    "file": "context-desktop-quick-adjust-15.png",
+    "number": 7,
+    "text": "7. 融合+",
+    "pixels": [
+      298,
+      554,
+      56,
+      16
+    ]
+  },
+  {
+    "file": "context-desktop-quick-adjust-15.png",
+    "number": 8,
+    "text": "8. 融合-",
+    "pixels": [
+      368,
+      554,
+      56,
+      16
+    ]
+  },
+  {
+    "file": "context-desktop-quick-adjust-15.png",
+    "number": 9,
+    "text": "9. 還原融入前",
+    "pixels": [
+      435,
+      554,
+      85,
+      16
+    ]
+  },
+  {
+    "file": "context-mobile-quick-adjust-18.png",
+    "number": 1,
+    "text": "1. 縮小檢查",
+    "pixels": [
+      50,
+      405,
+      96,
+      23
+    ]
+  },
+  {
+    "file": "context-mobile-quick-adjust-18.png",
+    "number": 2,
+    "text": "2. 定位主體",
+    "pixels": [
+      50,
+      528,
+      96,
+      23
+    ]
+  },
+  {
+    "file": "context-mobile-quick-adjust-18.png",
+    "number": 3,
+    "text": "3. 點更亮",
+    "pixels": [
+      50,
+      35,
+      81,
+      23
+    ]
+  },
+  {
+    "file": "context-mobile-quick-adjust-18.png",
+    "number": 4,
+    "text": "4. 點更暗",
+    "pixels": [
+      50,
+      80,
+      81,
+      23
+    ]
+  },
+  {
+    "file": "context-mobile-quick-adjust-18.png",
+    "number": 5,
+    "text": "5. 點更暖",
+    "pixels": [
+      50,
+      125,
+      81,
+      23
+    ]
+  },
+  {
+    "file": "context-mobile-quick-adjust-18.png",
+    "number": 6,
+    "text": "6. 點更冷",
+    "pixels": [
+      50,
+      170,
+      81,
+      23
+    ]
+  },
+  {
+    "file": "context-mobile-quick-adjust-18.png",
+    "number": 7,
+    "text": "7. 增加融合",
+    "pixels": [
+      50,
+      215,
+      96,
+      23
+    ]
+  },
+  {
+    "file": "context-mobile-quick-adjust-18.png",
+    "number": 8,
+    "text": "8. 減少融合",
+    "pixels": [
+      50,
+      260,
+      96,
+      23
+    ]
+  },
+  {
+    "file": "context-mobile-quick-adjust-18.png",
+    "number": 9,
+    "text": "9. 回融入前",
+    "pixels": [
+      56,
+      308,
+      96,
+      23
+    ]
+  },
+  {
+    "file": "context-desktop-reset-16.png",
+    "number": 1,
+    "text": "1. 還原調整",
+    "pixels": [
+      262,
+      500,
+      102,
+      24
+    ]
+  },
+  {
+    "file": "context-desktop-reset-16.png",
+    "number": 2,
+    "text": "2. 清空重設",
+    "pixels": [
+      35,
+      566,
+      102,
+      24
+    ]
+  },
+  {
+    "file": "context-mobile-reset-19.png",
+    "number": 1,
+    "text": "1. 還原調整",
+    "pixels": [
+      37,
+      403,
+      96,
+      23
+    ]
+  },
+  {
+    "file": "context-mobile-reset-19.png",
+    "number": 2,
+    "text": "2. 清空重設",
+    "pixels": [
+      52,
+      349,
+      96,
+      23
+    ]
+  }
+]
