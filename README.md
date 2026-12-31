@@ -22,3 +22,6 @@
 手機相容性驗收：實際 Playwright iPhone WebKit 與 Android Pixel Chromium 模擬裝置，沿用完整操作測試，另外在 320、375、390、430px 直向及 844×390 橫向實際操作，確認頁面、對話框、圖片或表格內部捲動；清楚區分裝置模擬與實體手機。
 
 手機 Safari 相容性維持 Playwright 1.58.2 WebKit、macOS ARM 與 iPhone 13 模擬視窗，並非實體 iPhone。已實測 Ubuntu 24.04／Linux WebKit 於原內嵌 AI 執行階段回報 graphics failure（run 52103692613）；原模型使用 CPU 推論但仍需要 WebGL 影像處理，故該環境不取代原 ARM 必要測試。完整實際 AI、離線單檔、相容性與 CSP 圖文測試均保留。
+
+## 網頁優先顯示與完整離線下載
+GitHub Pages 發布時由同一原始 `site/index.html` 產出輕量首頁與原檔位元不變的 `offline.html`。使用者可按「下載完整離線版」保留原來零外連的單檔工具。首頁在背景以唯一固定同站 GET 載入原檔的四項 AI 資產，不送出圖片；原一般網路封鎖守衛與模型原始位元保留。首次極快操作 AI 時可能需等待背景下載，畫面顯示下載狀態。簡單去背不必等模型；沒有壓低模型或圖片解析度。CI 同時驗證新的 hosted 路線及完整離線檔。

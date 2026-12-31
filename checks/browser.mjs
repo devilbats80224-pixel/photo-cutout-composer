@@ -8,9 +8,12 @@ import { fileURLToPath,pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
 import { chromium, webkit, devices } from 'playwright';
 import { classifyPhotoAiStatus } from './ai-status.mjs';
+import {buildHosted} from './hosted-shell.mjs';
 const site=fileURLToPath(new URL('../site/',import.meta.url));
 const html=readFileSync(resolve(site,'index.html'));
-const server=createServer((req,res)=>{if(req.url==='/'||req.url==='/index.html'){res.setHeader('content-type','text/html; charset=utf-8');res.end(html);}else{res.writeHead(404);res.end();}});
+const hosted=buildHosted(html.toString('utf8'));
+let staticReads=0;
+const server=createServer((req,res)=>{if(req.url==='/'||req.url==='/index.html'){res.setHeader('content-type','text/html; charset=utf-8');res.end(hosted);}else if(req.url==='/offline.html'&&req.method==='GET'){staticReads++;res.setHeader('content-type','text/html; charset=utf-8');res.end(html);}else{res.writeHead(404);res.end();}});
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const base='http://127.0.0.1:'+server.address().port;
 const egress=[],browserErrors=[];
@@ -46,6 +49,8 @@ try{
  });
  const page=await context.newPage();page.on('pageerror',()=>browserErrors.push('pageerror'));
  await page.goto(base+'/');
+ assert.equal(await page.locator('a[href="offline.html"]').getAttribute('download'),'');
+ assert.equal(await page.evaluate(()=>fetch('/unauthorized').then(()=>false,()=>true)),true,'offline guard must still refuse ordinary same-origin HTTP');
  await page.locator('#bgInput').setInputFiles(await synthetic(page,'bg'));
  await page.locator('#fgInput').setInputFiles(await synthetic(page,'fg'));
  await page.waitForFunction(()=>document.querySelector('#bgMeta').textContent.includes('bg-synthetic.png')&&document.querySelector('#fgMeta').textContent.includes('fg-synthetic.png'));
@@ -69,6 +74,8 @@ try{
   assert.fail('Expected actual embedded AI within original 90s; first observed stage: '+classifyPhotoAiStatus(await page.locator('#aiStatus').textContent()));
  }
  assert.equal(classifyPhotoAiStatus(await page.locator('#aiStatus').textContent()),'complete','Actual embedded AI must finish, not merely initialize');
+ assert.equal(staticReads,1,'Fixed same-origin offline asset must be fetched only once');
+ assert.equal(await page.locator('#hostedAiState').textContent(),'本機 AI 資產已載入');
  if(mobile)await page.locator('#aiStatus').scrollIntoViewIfNeeded();
  await shot(page,'03-local-ai.png');
  await page.locator('#btnAutoBlend').click();
