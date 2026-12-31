@@ -129,3 +129,14 @@ test('real native dialog and selected-file result each have pinned screenshots a
   assert.match(figure,/<p class="context-action-note">[^<]+<\/p>/);
  }
 });
+
+import {buildHosted} from './hosted-shell.mjs';
+test('hosted shell excludes large AI payload while complete offline source remains identical',()=>{
+ const hosted=buildHosted(html);
+ const from=hosted.indexOf('id="localAiAssets">')+'id="localAiAssets">'.length;
+ assert.equal(Object.keys(JSON.parse(hosted.slice(from,hosted.indexOf('</script>',from)))).length,0,'hosted shell must not embed model payload');
+ assert.match(hosted,/href="offline\.html" download/);
+ assert.ok(hosted.includes('credentials:"omit"')&&hosted.includes('redirect:"error"'));
+ assert.ok(hosted.includes('本機 AI 資產正在背景載入'));
+ assert.ok(html.includes('visionModuleBase64'));
+});
